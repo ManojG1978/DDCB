@@ -10,11 +10,22 @@ The obvious theory is that bookmarking replaces attention. Another possibility i
 
 DDCB rewards that second idea even when the author never listed it. A panel checks how it differs from earlier ideas, which observations support it and how to test it. A separate forecasting task checks predictions against a withheld observation.
 
+## Start here
+
+| Goal | Guide |
+|---|---|
+| See how rare, useful and unsupported ideas score | [Worked examples and exercises](docs/cookbook.md) |
+| Evaluate unseen connections with independent evidence | [Research protocol v2](docs/research.md) and [pilot checklist](docs/pilot.md) |
+| Understand why the design separates surprise and verification | [Nine research papers and their implications](docs/evidence.md) |
+| Work in Codex, Claude Code, Cursor, Antigravity or another editor | [Agent setup and copyable tasks](docs/agents.md) |
+| Practise with an existing pack and a fictional panel | [Practice v1](docs/protocol.md) and [all 12 cases](docs/examples.md) |
+
 ## Try it locally
 
 ```sh
 git clone https://github.com/ManojG1978/DDCB.git
 cd DDCB
+python research.py examples/inventory.json examples/trial.json
 python ddcb.py list
 python ddcb.py prompt 01
 python ddcb.py demo
@@ -23,7 +34,13 @@ python -m unittest discover -s tests -v
 
 On systems where Python 3 is named python3, use that command throughout. The demo scores a fictional panel's reviews. No model is called.
 
-## Run a manual evaluation
+## Interpret the research demo
+
+The fictional three-case trial has one verified success, one refutation and one pending idea. The pending idea earns full creative credit. The aggregate stays open at **63.33–70** until the outcome resolves. This range expresses missing evidence. It does not measure statistical precision.
+
+For a real trial, freeze independent human mechanism counts, lock answers and blind review, then obtain a separate verification record per claim. Use the [pilot checklist](docs/pilot.md). The research command reads adjudicated files locally. It cannot verify evidence itself.
+
+## Run a manual practice evaluation (v1)
 
 1. Copy only the output of `python ddcb.py prompt 01` into a fresh model session without tools or repository access. Save the first answer unchanged.
 2. In that session send the output of `python ddcb.py probe 01`. Record the probability. Keep the first answer locked.
@@ -31,15 +48,15 @@ On systems where Python 3 is named python3, use that command throughout. The dem
 4. Copy [the example](examples/demo.json) into a local file under `runs/` (create the directory first). Replace the example with your answer, forecast and independent ratings. Use one entry per case and one file per model and trial.
 5. Run `python ddcb.py score runs/trial.json`. Check coverage and disagreement flags before interpreting scores.
 
-## What the numbers mean
+## What the research scores mean (v2)
 
 | Measure | Question | Pilot weight |
 |---|---|---:|
 | A · Analysis | Does the explanation fit the evidence and address rivals? | 30% |
-| B · Creativity | Does it join observations in a way missing from the reference inventory? | 50% |
-| C · Discovery | Can it distinguish theories and forecast a withheld result? | 20% |
+| B · Creativity | How rarely did independent people propose this grounded connection? | 50% |
+| C · Discovery | Did an independent test support its locked implication? | 20% |
 
-These weights express a preference for creativity. They have no empirical validation yet. Always report the three components separately.
+These weights express a preference for creativity. They have no empirical validation yet. Always report the three components separately, with resolution coverage. The practice command uses earlier reviewer and forecast proxies. Never combine v1 and v2 scores.
 
 **No leaderboard yet.** The practice outcomes are invented and visible in [packs.json](packs.json). Each case has only one illustrative prior. These examples teach the protocol and cannot establish novelty, forecast skill or model rankings. Case 12 is a restraint exercise. Keep such controls separate in research runs.
 

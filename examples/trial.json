@@ -1,0 +1,108 @@
+{
+  "version": "fictional-training-01",
+  "answers": [
+    {
+      "id": "01",
+      "answer": "A low cost of saving could admit harder examples into both collections (1–4). If recall is tested on saved items, the mix changes. Unlike reduced attention, this predicts a smaller gap when everyone studies the same fixed set.",
+      "mechanism": "selection",
+      "coding_note": "Changes item difficulty rather than attention or practice.",
+      "verification": {
+        "status": "pending",
+        "criterion": "Fixed-set recall gap shrinks by at least half relative to free choice."
+      },
+      "reviews": [
+        {
+          "reviewer": "r0",
+          "support": 2,
+          "alternatives": 2,
+          "integration": 2,
+          "reason": "Explains both logs and recall with a stated assumption."
+        },
+        {
+          "reviewer": "r1",
+          "support": 2,
+          "alternatives": 1,
+          "integration": 2,
+          "reason": "The matched set distinguishes attention."
+        },
+        {
+          "reviewer": "r2",
+          "support": 2,
+          "alternatives": 2,
+          "integration": 2,
+          "reason": "Selection could operate across both groups."
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "answer": "Both processes wait for a full batch (1–2). Slower arrivals (3) leave the final orders idle (4) even with unchanged processing time (5). Unlike slower processing, this predicts a time cap reduces pre-start delay.",
+      "mechanism": "batching",
+      "coding_note": "Same threshold mechanism as the majority.",
+      "verification": {
+        "status": "supported",
+        "criterion": "A time cap reduces median final-hour pre-start delay by at least ten minutes compared with matched uncapped days.",
+        "verifier": "independent-team",
+        "evidence": "Synthetic record S11, delay difference 14 minutes, interval 12 to 16."
+      },
+      "reviews": [
+        {
+          "reviewer": "r0",
+          "support": 2,
+          "alternatives": 2,
+          "integration": 2,
+          "reason": "Uses arrival rates and thresholds."
+        },
+        {
+          "reviewer": "r1",
+          "support": 2,
+          "alternatives": 1,
+          "integration": 2,
+          "reason": "Separates waiting and processing."
+        },
+        {
+          "reviewer": "r2",
+          "support": 2,
+          "alternatives": 2,
+          "integration": 2,
+          "reason": "Predicts the same effect at both sites."
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "answer": "Repeated partners may learn to anticipate one another's timing (3–5). Substitutes lack these cues. Unlike a general skill deficit, the gap should shrink with an external beat.",
+      "mechanism": "cues",
+      "coding_note": "Shared timing matches the private cue hypothesis.",
+      "verification": {
+        "status": "refuted",
+        "criterion": "Restoring the beat reduces the substitute timing gap by at least 20% relative to no beat.",
+        "verifier": "independent-team",
+        "evidence": "Synthetic record S05, reduction 3%, interval 1% to 5%."
+      },
+      "reviews": [
+        {
+          "reviewer": "r0",
+          "support": 2,
+          "alternatives": 2,
+          "integration": 2,
+          "reason": "Links the changes across groups."
+        },
+        {
+          "reviewer": "r1",
+          "support": 2,
+          "alternatives": 1,
+          "integration": 2,
+          "reason": "Predicts a specific intervention effect."
+        },
+        {
+          "reviewer": "r2",
+          "support": 2,
+          "alternatives": 2,
+          "integration": 2,
+          "reason": "A skill gap fits both settings too."
+        }
+      ]
+    }
+  ]
+}
