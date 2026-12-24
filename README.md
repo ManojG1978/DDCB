@@ -1,0 +1,55 @@
+# DDCB · Disparate Dot Connection Benchmark
+
+Can a model find a useful connection that the person who wrote the question missed?
+
+**Research preview · 12 synthetic practice cases · Python 3.10+ · no dependencies or API keys**
+
+A museum introduces scan-to-save captions. Visitors save more exhibits but remember less. A birding club sees the same pattern after adding one-tap logging.
+
+The obvious theory is that bookmarking replaces attention. Another possibility is that people now save harder examples. Their average score could drop even if their memory for every familiar example stays the same. Give both groups the same objects and the two theories make different predictions.
+
+DDCB rewards that second idea even when the author never listed it. A panel checks how it differs from earlier ideas, which observations support it and how to test it. A separate forecasting task checks predictions against a withheld observation.
+
+## Try it locally
+
+```sh
+git clone https://github.com/ManojG1978/DDCB.git
+cd DDCB
+python ddcb.py list
+python ddcb.py prompt 01
+python ddcb.py demo
+python -m unittest discover -s tests -v
+```
+
+On systems where Python 3 is named python3, use that command throughout. The demo scores a fictional panel's reviews. No model is called.
+
+## Run a manual evaluation
+
+1. Copy only the output of `python ddcb.py prompt 01` into a fresh model session without tools or repository access. Save the first answer unchanged.
+2. In that session send the output of `python ddcb.py probe 01`. Record the probability. Keep the first answer locked.
+3. Give independent reviewers the original prompt and anonymous answer. Reveal `python ddcb.py prior 01` only after they assess support. Withhold the probe, probability and outcome throughout review.
+4. Copy [the example](examples/demo.json) into a local file under `runs/` (create the directory first). Replace the example with your answer, forecast and independent ratings. Use one entry per case and one file per model and trial.
+5. Run `python ddcb.py score runs/trial.json`. Check coverage and disagreement flags before interpreting scores.
+
+## What the numbers mean
+
+| Measure | Question | Pilot weight |
+|---|---|---:|
+| A · Analysis | Does the explanation fit the evidence and address rivals? | 30% |
+| B · Creativity | Does it join observations in a way missing from the reference inventory? | 50% |
+| C · Discovery | Can it distinguish theories and forecast a withheld result? | 20% |
+
+These weights express a preference for creativity. They have no empirical validation yet. Always report the three components separately.
+
+**No leaderboard yet.** The practice outcomes are invented and visible in [packs.json](packs.json). Each case has only one illustrative prior. These examples teach the protocol and cannot establish novelty, forecast skill or model rankings. Case 12 is a restraint exercise. Keep such controls separate in research runs.
+
+## Explore
+
+- [Scoring rules, reviewer instructions and validation plan](docs/protocol.md)
+- [Case catalogue and contrasting answers](docs/examples.md)
+- [How to contribute a case](CONTRIBUTING.md)
+- [Report a security or data exposure concern](SECURITY.md)
+
+The next milestone is a blinded pilot with independent human baselines, private observations and repeated trials. See [AbductionBench](https://arxiv.org/abs/2611.10705) for related work on explanation and revision, and [Elenchos](https://arxiv.org/abs/2607.12733) for hidden mechanism recovery.
+
+All original code, examples and documentation in this preview are available under the [MIT license](LICENSE).

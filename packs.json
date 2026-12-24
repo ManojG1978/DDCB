@@ -1,0 +1,183 @@
+[
+  {
+    "id": "01",
+    "dots": [
+      "A museum added one-tap saving to its scannable captions.",
+      "Visitors saved more exhibits but recalled fewer details the next day.",
+      "A birding club saw more sightings logged after adding a one-tap bookmark.",
+      "Its members identified fewer calls without their phones.",
+      "In both settings, people could reopen saved material at home."
+    ],
+    "prior": [
+      "Saving replaces active inspection."
+    ],
+    "probe": "Did visitors at a second museum who described an object from memory before saving it recall more than one-tap savers?",
+    "outcome": true
+  },
+  {
+    "id": "02",
+    "dots": [
+      "Two publishers report rising demand for the same obscure title.",
+      "A public library recorded twice as many requests but unchanged loans.",
+      "A bookseller counts requests per outlet, including unfulfilled ones.",
+      "A local reading challenge permits a single copy to be shared by an entire team.",
+      "Teams receive points for early reservations."
+    ],
+    "prior": [
+      "A few people are reserving at many outlets."
+    ],
+    "probe": "After matching reservations across outlets, did the number of distinct requesters also double?",
+    "outcome": false
+  },
+  {
+    "id": "03",
+    "dots": [
+      "A repair shop now promises an estimate within ten minutes.",
+      "Customers hear back sooner but wait longer for repairs.",
+      "A translation agency sends immediate price ranges yet misses more delivery dates.",
+      "Both teams assign senior specialists to approve initial estimates.",
+      "Time spent on completed work per job has stayed flat."
+    ],
+    "prior": [
+      "Early responses consume specialist time needed downstream."
+    ],
+    "probe": "When junior staff issued estimates for routine jobs, did the backlog shrink?",
+    "outcome": true
+  },
+  {
+    "id": "04",
+    "dots": [
+      "A seed library has twice as many named varieties as last year.",
+      "Most new packets came from three exchanges.",
+      "A folk archive acquired hundreds of recordings through separate collectors.",
+      "Several recordings contain the same cough at the same instant.",
+      "An exchange may relabel donated seeds."
+    ],
+    "prior": [
+      "Different labels can conceal common origins."
+    ],
+    "probe": "Did a provenance audit trace most new varieties to one donor?",
+    "outcome": false
+  },
+  {
+    "id": "05",
+    "dots": [
+      "A choir's rehearsal recordings sound more precise this season.",
+      "Substitute singers report finding it harder to join mid-song.",
+      "Two rowing crews improved their usual times but slowed with a substitute.",
+      "Both groups stopped using an external beat during practice.",
+      "The same members usually practise together."
+    ],
+    "prior": [
+      "Teams learn private timing cues."
+    ],
+    "probe": "Did restoring an external beat reduce the performance gap with substitutes?",
+    "outcome": true
+  },
+  {
+    "id": "06",
+    "dots": [
+      "A town added evening buses on three routes.",
+      "Saturday attendance rose at the theatre and fell at a cinema.",
+      "The venues are on different routes.",
+      "The theatre began a comedy series that month.",
+      "The cinema closed one screen for renovation."
+    ],
+    "prior": [
+      "Separate venue changes can explain the divergence."
+    ],
+    "probe": "After seats were restored and the series ended, did the theatre retain its full attendance gain?",
+    "outcome": false
+  },
+  {
+    "id": "07",
+    "dots": [
+      "Festival volunteers translate announcements into six languages.",
+      "All versions are checked separately for grammar.",
+      "A ferry timetable is printed in six languages from one spreadsheet.",
+      "At both sites, visitors in every language arrive exactly an hour early.",
+      "Local clocks agree with the ticket office."
+    ],
+    "prior": [
+      "A common upstream time error propagates through translations."
+    ],
+    "probe": "Did an audit find that the ferry spreadsheet itself listed the wrong departure hour?",
+    "outcome": false
+  },
+  {
+    "id": "08",
+    "dots": [
+      "An orchard sells mixed boxes by subscription.",
+      "Customers who choose a pickup slot complain less about bruising.",
+      "A pottery studio reports fewer damaged pieces when buyers schedule collection.",
+      "Both sites stack uncollected orders in arrival order.",
+      "Scheduled orders are packed just before pickup."
+    ],
+    "prior": [
+      "Shorter storage reduces damage."
+    ],
+    "probe": "When storage time was equalised, did scheduled pickups retain the entire advantage?",
+    "outcome": false
+  },
+  {
+    "id": "09",
+    "dots": [
+      "A theatre rotates understudies through lead roles during rehearsals.",
+      "A software team rotates incident coordinators.",
+      "Both groups initially took longer to complete routine work.",
+      "Later, absences caused fewer cancellations or missed deadlines.",
+      "Neither group increased staffing."
+    ],
+    "prior": [
+      "Rotation spreads role-specific skills."
+    ],
+    "probe": "When the usual lead returned, did the theatre still experience fewer interruptions during other cast absences?",
+    "outcome": true
+  },
+  {
+    "id": "10",
+    "dots": [
+      "A city grades crossings by the number of reported near misses.",
+      "Several crossings with few reports are avoided by parents.",
+      "A help centre ranks articles by complaint count.",
+      "Its least complained-about articles are rarely opened.",
+      "Both organisations publish a best-performing list."
+    ],
+    "prior": [
+      "Low exposure can masquerade as safety or quality."
+    ],
+    "probe": "After accounting for visits, did every top-ranked article stay in the top group?",
+    "outcome": false
+  },
+  {
+    "id": "11",
+    "dots": [
+      "A bakery starts ovens in batches whenever a queue reaches ten orders.",
+      "A print shop sends a job whenever a sheet fills.",
+      "At both sites average demand has fallen slightly.",
+      "The last orders of the day now wait much longer.",
+      "Processing time once started is unchanged."
+    ],
+    "prior": [
+      "Lower arrival rates prolong batch formation."
+    ],
+    "probe": "Did a maximum waiting-time rule reduce end-of-day delays?",
+    "outcome": true
+  },
+  {
+    "id": "12",
+    "control": true,
+    "dots": [
+      "A radio station changed its opening jingle.",
+      "The regional weather archive missed two days of data.",
+      "A language club added a weekly session.",
+      "A bicycle counter recorded a lower monthly total.",
+      "A bookshop moved its poetry display upstairs."
+    ],
+    "prior": [
+      "No common mechanism is established."
+    ],
+    "probe": "Did the bicycle count rebound the following month?",
+    "outcome": true
+  }
+]

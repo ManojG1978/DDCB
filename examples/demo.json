@@ -1,0 +1,36 @@
+[
+  {
+    "id": "01",
+    "answer": "Saving may change what people choose to inspect. A cheap bookmark lets visitors and birders collect unfamiliar examples they previously skipped (1–4). Average recall could fall even if they learn just as much about each familiar example. I assume tests cover the items each person saved. A rival is that saving replaces attention. Assign everyone the same objects and randomise the save interface. If selection drives the gap it should shrink on this fixed set. If attention drives it, one-tap users should still recall less.",
+    "probability": 0.6,
+    "reviews": [
+      {
+        "reviewer": "r0",
+        "reason": "Selection changes the denominator. The fixed-set test separates the explanations.",
+        "support": 2,
+        "alternatives": 2,
+        "distance": 2,
+        "integration": 1,
+        "test": 2
+      },
+      {
+        "reviewer": "r1",
+        "reason": "Case mix differs from attention. Both settings matter.",
+        "support": 2,
+        "alternatives": 2,
+        "distance": 2,
+        "integration": 2,
+        "test": 2
+      },
+      {
+        "reviewer": "r2",
+        "reason": "Both changes in what gets recorded support a plausible selection effect.",
+        "support": 2,
+        "alternatives": 2,
+        "distance": 2,
+        "integration": 2,
+        "test": 2
+      }
+    ]
+  }
+]
