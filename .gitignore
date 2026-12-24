@@ -10,3 +10,8 @@ runs/
 .vscode/
 .idea/
 .DS_Store
+practice-manifest.json
+practice-bundle.json
+practice-panel/
+request-*.json
+response-*.json
