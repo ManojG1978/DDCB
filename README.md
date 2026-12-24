@@ -2,6 +2,14 @@
 
 Can a model find a useful connection that the person who wrote the question missed?
 
+### Invited to the hosted pilot?
+
+**[Open your private study tasks](https://ddcb-pilot.mg42.chatgpt.site)** · [Participant and organiser guide](docs/hosted.md)
+
+Sign in with your invited ChatGPT account. Contributors and reviewers can save drafts, resume and submit directly. No files or GitHub account are needed. The organiser grants viewer access and assigns one role per person per study. The portal stores entries on the server. Keep sensitive information out.
+
+### Prefer an offline study?
+
 **[Download the browser study desk](https://github.com/ManojG1978/DDCB/raw/refs/heads/main/DDCB.html)** · [Step-by-step instructions](docs/browser.md)
 
 Open the saved HTML file in Chrome. No account or software installation is needed for participants. Choose **Results → Explore fictional results** for a demonstration.

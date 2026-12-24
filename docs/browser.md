@@ -1,5 +1,7 @@
 # DDCB study desk
 
+This is the offline file-based route. If you received an invitation to the [hosted pilot](hosted.md), use your assigned task there instead.
+
 [Download the study desk](https://github.com/ManojG1978/DDCB/raw/refs/heads/main/DDCB.html) and open the saved **DDCB.html** in a current desktop version of Chrome. If you see source code, use the download button on [the file page](../DDCB.html) and open the saved file. Use a copy from a trusted source. You do not need Python, a GitHub account or a login.
 
 The four tabs are different tasks on the same device. There is no shared account, server inbox or automatic delivery. Each person opens their own copy. For a quick tour, choose **Results → Explore fictional results**. For a real contribution get the invitation, participant code, private return instructions and study terms from your organiser before writing. Avoid reading the examples first.
