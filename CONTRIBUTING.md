@@ -1,5 +1,7 @@
 # Contributing to DDCB
 
+Invited participants can [contribute or review online](docs/hosted.md). Never open a public issue to request access with your sign-in email. The organiser handles access privately.
+
 Non-technical participants can use the [browser guide](docs/browser.md). Never attach real contributions, keys or completed reviews to a GitHub issue or pull request.
 
 For browser changes run the optional Chrome rehearsal with Node.js and Playwright available. From the root run `node browser-check.cjs`. Use `DDCB_BROWSER=chrome` for installed Chrome or install Playwright's Chromium. The rehearsal creates temporary fictional keys and files and checks the local browser workflow against Python. Do not use a personal browser profile or live study records.
