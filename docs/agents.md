@@ -1,5 +1,7 @@
 # Working with coding agents
 
+See [portable skills](skills.md) for coaching, auditing and reporting. For independent authoring, give a human the [blank form](worksheet.md) without agent assistance. Use the [operator handbook](fieldwork.md) for field trials.
+
 Open the repository root as a trusted workspace after inspecting it. Start a new session. No API keys, hooks, marketplace installs or global changes are required by DDCB. Your editor may have its own account and workspace settings.
 
 | Client | Entry point | Setup |

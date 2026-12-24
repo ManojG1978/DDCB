@@ -1,5 +1,13 @@
 # Contributing to DDCB
 
+## Human research families
+
+Start with the [blank worksheet](docs/worksheet.md) and [author guide](docs/authoring.md). Keep the original outside the checkout. Return it only to the study organiser through the agreed private channel. Without one, retain it locally. Do not post research submissions in issues or pull requests. An offline operator can use the [intake instructions](docs/fieldwork.md). A human must check provenance, permission and overlap before admission.
+
+## Public exercises
+
+For a new family, extend examples/families.json with the same fields, declare the correct origin in a separate dataset if different, and add a workshop entry. Keep synthetic and human material distinct. Run python fieldwork.py check and python experiment.py. A public exercise is excluded from hidden testing. The instructions below also cover legacy v1 submissions.
+
 Read [the agent guide](docs/agents.md) for repository checks. Use a topic branch and pull request. For research work, follow [the pilot plan](docs/pilot.md). Public practice packs and private research families have separate purposes. Never submit private family data in a PR.
 
 Open a pull request for public practice material. Use original, fictional observations or material you have permission to release under MIT. Mark synthetic outcomes explicitly in the PR. Never submit private test answers, identifiable records, credentials or third-party model transcripts.

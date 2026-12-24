@@ -1,0 +1,27 @@
+{
+  "origin": "human",
+  "families": [
+    {
+      "id": "",
+      "domain": "",
+      "dots": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "key": null,
+      "flip": "",
+      "extra": "",
+      "idea": "",
+      "rival": "",
+      "test": "",
+      "consent": false,
+      "unpublished": false,
+      "assistance": "",
+      "author_code": "",
+      "reviewer_code": "",
+      "source_record": ""
+    }
+  ]
+}

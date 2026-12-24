@@ -2,7 +2,11 @@
 
 Can a model find a useful connection that the person who wrote the question missed?
 
-**Research preview · 12 synthetic practice cases · Python 3.10+ · no dependencies or API keys**
+**Research preview · 30 practice families · 180 prompt variants · Python 3.10+ · offline by default**
+
+**Human contributors are central to DDCB.** Bring an observation that still puzzles you. Keep your own explanation separate so someone else can surprise you. The [printable worksheet](docs/worksheet.md) needs no programming. For an independent contribution, finish it before reading worked examples or talking to a model.
+
+The published material is synthetic training material. There are **zero validated human benchmark families** in this release. Keep unpublished submissions out of GitHub.
 
 A museum introduces scan-to-save captions. Visitors save more exhibits but remember less. A birding club sees the same pattern after adding one-tap logging.
 
@@ -14,6 +18,11 @@ DDCB rewards that second idea even when the author never listed it. A panel chec
 
 | Goal | Guide |
 |---|---|
+| Write an original pack without using AI | [Human author guide](docs/authoring.md) and [blank form](docs/worksheet.md) |
+| Learn through cross-domain examples | [30-family workshop](docs/workshop.md) |
+| Prepare a study, collect anonymous ratings and compare models | [Operator instructions](docs/fieldwork.md) |
+| Inspect the shortcut experiment and limitations | [Validation report](docs/validation.md) |
+| Use a portable skill | [Coach, audit or report](docs/skills.md) |
 | See how rare, useful and unsupported ideas score | [Worked examples and exercises](docs/cookbook.md) |
 | Evaluate unseen connections with independent evidence | [Research protocol v2](docs/research.md) and [pilot checklist](docs/pilot.md) |
 | Understand why the design separates surprise and verification | [Nine research papers and their implications](docs/evidence.md) |
@@ -25,6 +34,10 @@ DDCB rewards that second idea even when the author never listed it. A panel chec
 ```sh
 git clone https://github.com/ManojG1978/DDCB.git
 cd DDCB
+python fieldwork.py show --id P04
+python fieldwork.py check
+python experiment.py
+python rehearse.py
 python research.py examples/inventory.json examples/trial.json
 python ddcb.py list
 python ddcb.py prompt 01
@@ -67,6 +80,6 @@ These weights express a preference for creativity. They have no empirical valida
 - [How to contribute a case](CONTRIBUTING.md)
 - [Report a security or data exposure concern](SECURITY.md)
 
-The next milestone is a blinded pilot with independent human baselines, private observations and repeated trials. See [AbductionBench](https://arxiv.org/abs/2611.10705) for related work on explanation and revision, and [Elenchos](https://arxiv.org/abs/2607.12733) for hidden mechanism recovery.
+The next milestone is a blinded pilot with independent human baselines, private observations and repeated trials. The separate 12 legacy practice cases remain runnable. See [AbductionBench](https://arxiv.org/abs/2611.10705) for related work on explanation and revision, and [Elenchos](https://arxiv.org/abs/2607.12733) for hidden mechanism recovery.
 
 All original code, examples and documentation in this preview are available under the [MIT license](LICENSE).

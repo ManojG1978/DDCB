@@ -1,0 +1,485 @@
+{
+  "origin": "ai-practice",
+  "families": [
+    {
+      "id": "P01",
+      "domain": "Education",
+      "dots": [
+        "A school moved feedback from Friday to Monday.",
+        "A theatre started giving acting notes after the weekend.",
+        "Repeat mistakes rose in both groups despite longer written comments.",
+        "Most learners began another attempt before receiving notes."
+      ],
+      "key": 4,
+      "flip": "Both groups received notes before starting another attempt.",
+      "extra": "Each group hired a new note taker.",
+      "idea": "Late feedback lets errors repeat.",
+      "rival": "Long comments bury the important point.",
+      "test": "Compare equal-length notes before and after the next attempt."
+    },
+    {
+      "id": "P02",
+      "domain": "Ecology",
+      "dots": [
+        "Observers recorded fewer frogs at dawn.",
+        "A radio archive logged fewer quiet callers.",
+        "Each group recently standardised its audio files.",
+        "Raw logs show stable counts."
+      ],
+      "key": 4,
+      "flip": "The original logs also show fewer events.",
+      "extra": "Recordings are now filed by location.",
+      "idea": "Quiet events vanish during processing.",
+      "rival": "Real participation declined.",
+      "test": "Blindly recount the same source recordings before and after conversion."
+    },
+    {
+      "id": "P03",
+      "domain": "Publishing",
+      "dots": [
+        "A magazine now lists articles by reader votes.",
+        "A seed exchange posts a most-requested list.",
+        "Early favourites persist despite new entries.",
+        "Both lists open with historical totals visible."
+      ],
+      "key": 4,
+      "flip": "Totals remain hidden until voting closes.",
+      "extra": "The sites both added larger photographs.",
+      "idea": "Visible totals amplify early leads.",
+      "rival": "Popular entries have lasting appeal.",
+      "test": "Randomly hide totals for half the audience."
+    },
+    {
+      "id": "P04",
+      "domain": "Transit",
+      "dots": [
+        "Station queues shortened after a barrier moved.",
+        "Gallery ticket lines shortened after entry slots began.",
+        "Neither venue admits more people per hour.",
+        "Timers exclude street queues."
+      ],
+      "key": 4,
+      "flip": "Observers time every visitor from street arrival to admission.",
+      "extra": "Both venues extended opening hours.",
+      "idea": "Waiting moved outside the measurement boundary.",
+      "rival": "Demand shifted to quieter periods.",
+      "test": "Trace complete trips and compare by hour."
+    },
+    {
+      "id": "P05",
+      "domain": "Craft",
+      "dots": [
+        "A ceramics studio lost fewer bowls in transit.",
+        "A fruit cooperative reported fewer damaged deliveries.",
+        "Both switched to premium boxes.",
+        "New boxes fit only smaller items."
+      ],
+      "key": 4,
+      "flip": "All sizes fit both box types equally well.",
+      "extra": "Recipients can now rate packaging.",
+      "idea": "Selection by size creates an apparent benefit.",
+      "rival": "The box protects contents better.",
+      "test": "Randomise packaging within size bands."
+    },
+    {
+      "id": "P06",
+      "domain": "Astronomy",
+      "dots": [
+        "A telescope survey finds fewer brief flashes.",
+        "A music archive finds fewer short pauses.",
+        "Long events remain easy to find in both collections.",
+        "Both teams now store only minute averages."
+      ],
+      "key": 4,
+      "flip": "Both retain and search the original samples at full resolution.",
+      "extra": "Two new volunteers joined each project.",
+      "idea": "Aggregation hides short events.",
+      "rival": "Observers became more conservative.",
+      "test": "Insert known events of varying duration before processing."
+    },
+    {
+      "id": "P07",
+      "domain": "Agriculture",
+      "dots": [
+        "A farm sells more vegetable subscriptions.",
+        "A library issues more annual passes.",
+        "Average visits per subscriber fall in both settings.",
+        "Plans now count nonvisiting relatives."
+      ],
+      "key": 4,
+      "flip": "Each subscriber has individually completed a first visit.",
+      "extra": "Both launched a monthly newsletter.",
+      "idea": "Inactive members dilute the average.",
+      "rival": "Regular users visit less often.",
+      "test": "Track original members separately from new accounts."
+    },
+    {
+      "id": "P08",
+      "domain": "Music",
+      "dots": [
+        "A quartet plays faster after dropping written cues.",
+        "A kitchen sends courses more quickly after removing tickets.",
+        "Both stumble when a substitute arrives.",
+        "Regulars work in exactly the same order each day."
+      ],
+      "key": 4,
+      "flip": "Regulars change roles and order every day.",
+      "extra": "The rooms were recently repainted for visibility.",
+      "idea": "Familiar sequences carry unspoken instructions.",
+      "rival": "Substitutes lack technical ability.",
+      "test": "Give matched substitutes a sequence guide or technical refresher."
+    },
+    {
+      "id": "P09",
+      "domain": "History",
+      "dots": [
+        "Three diaries give the same date for a parade.",
+        "Two travel guides repeat the same unusual spelling.",
+        "A poster uses a different date.",
+        "All five texts reproduce the same torn sentence."
+      ],
+      "key": 4,
+      "flip": "The five writers recorded independent observations before meeting.",
+      "extra": "The archives share a cataloguing system.",
+      "idea": "Multiple accounts derive from one source.",
+      "rival": "The event had a standard printed programme.",
+      "test": "Trace early drafts and compare rare copying errors."
+    },
+    {
+      "id": "P10",
+      "domain": "Sport",
+      "dots": [
+        "A running club improves its median finish time.",
+        "A coding contest reports quicker median solutions.",
+        "Entry numbers barely change.",
+        "More nonfinishers go uncounted."
+      ],
+      "key": 4,
+      "flip": "Every entrant completes the task in both periods.",
+      "extra": "Both events increased prize money.",
+      "idea": "Censoring slower entrants improves the median.",
+      "rival": "Training improved performance.",
+      "test": "Compare fixed-time completion fractions for all starters."
+    },
+    {
+      "id": "P11",
+      "domain": "Architecture",
+      "dots": [
+        "A campus opens a diagonal path.",
+        "A website adds a shortcut to checkout.",
+        "Use of each shortcut rises steadily.",
+        "The old routes still carry the same traffic."
+      ],
+      "key": 4,
+      "flip": "The old routes lose as much traffic as the shortcuts gain.",
+      "extra": "Both shortcuts have signs in two languages.",
+      "idea": "Shortcuts attract additional trips.",
+      "rival": "Existing users substitute one route for another.",
+      "test": "Compare total unique journeys with matched sites."
+    },
+    {
+      "id": "P12",
+      "domain": "Journalism",
+      "dots": [
+        "A paper publishes corrections more quickly.",
+        "A repair shop resolves complaints sooner.",
+        "Repeat complaints grow at both sites.",
+        "A receipt message closes a case."
+      ],
+      "key": 4,
+      "flip": "Only a verified remedy closes a record.",
+      "extra": "Staff now sign replies by name.",
+      "idea": "Acknowledgements masquerade as resolution.",
+      "rival": "Cases have become more complicated.",
+      "test": "Compare timestamps of acknowledgement and confirmed remedy."
+    },
+    {
+      "id": "P13",
+      "domain": "Conservation",
+      "dots": [
+        "Bird sightings cluster near a new boardwalk.",
+        "Stars reported by amateurs cluster near a public lookout.",
+        "Both maps show many more points after opening.",
+        "Maps count reports without recording observer hours."
+      ],
+      "key": 4,
+      "flip": "The rise persists per observer hour in matched conditions.",
+      "extra": "Both groups added weekend walks.",
+      "idea": "Observer access changes recorded density.",
+      "rival": "The sites genuinely offer better viewing.",
+      "test": "Send equal-effort observers to comparable sites."
+    },
+    {
+      "id": "P14",
+      "domain": "Logistics",
+      "dots": [
+        "A parcel hub adds a second sorting line.",
+        "A festival opens another entrance.",
+        "Local queues fall but departure times barely change.",
+        "All paths meet at one busy checkpoint."
+      ],
+      "key": 4,
+      "flip": "Each path now has a separate idle checkpoint.",
+      "extra": "Both venues added directional arrows.",
+      "idea": "One shared constraint limits throughput.",
+      "rival": "Visitors and parcels arrive in larger bursts.",
+      "test": "Measure total exits when checkpoint capacity changes."
+    },
+    {
+      "id": "P15",
+      "domain": "Language",
+      "dots": [
+        "A translation app reports fewer unusual words.",
+        "An oral history archive reports fewer dialect spellings.",
+        "Listeners still notice the same expressions.",
+        "Search uses automatically corrected transcripts."
+      ],
+      "key": 4,
+      "flip": "Search uses untouched manual transcripts.",
+      "extra": "New recordings include subtitles.",
+      "idea": "Normalisation removes variation from the index.",
+      "rival": "The underlying language has changed.",
+      "test": "Compare raw speech with indexed transcripts for identical excerpts."
+    },
+    {
+      "id": "P16",
+      "domain": "Urban design",
+      "dots": [
+        "A town adds benches along a promenade.",
+        "A reading room installs comfortable chairs.",
+        "More people are present at each hourly count.",
+        "Daily arrivals are flat."
+      ],
+      "key": 4,
+      "flip": "Daily arrivals double while counts rise only slightly.",
+      "extra": "Both sites add free water.",
+      "idea": "Longer stays raise occupancy.",
+      "rival": "More people arrive.",
+      "test": "Compare dwell times and arrivals separately."
+    },
+    {
+      "id": "P17",
+      "domain": "Retail",
+      "dots": [
+        "A grocer offers discounted surprise bags.",
+        "A theatre sells last-minute mystery seats.",
+        "Waste and empty seats both decline.",
+        "Advance purchases by returning customers also decline."
+      ],
+      "key": 4,
+      "flip": "Returning customers maintain their advance purchases.",
+      "extra": "Both sites extend weekend hours.",
+      "idea": "Regulars learn to wait for discounts.",
+      "rival": "Discounts reach only new buyers.",
+      "test": "Compare repeat buyers across randomly selected discount dates."
+    },
+    {
+      "id": "P18",
+      "domain": "Education",
+      "dots": [
+        "A school lets pupils choose practice questions.",
+        "A rehearsal app lets singers choose passages.",
+        "Practice accuracy rises while unseen performance stalls.",
+        "Repeated easy tasks now account for most attempts."
+      ],
+      "key": 4,
+      "flip": "Most attempts now involve previously unseen difficult tasks.",
+      "extra": "The apps display total time spent.",
+      "idea": "Self-selection makes practice results look stronger.",
+      "rival": "More repetitions improve fluency without transfer.",
+      "test": "Assign equivalent unseen tasks and compare prior practice mix."
+    },
+    {
+      "id": "P19",
+      "domain": "Water",
+      "dots": [
+        "A reservoir log reports fewer sudden level drops.",
+        "A community fridge reports fewer empty periods.",
+        "Users still describe short interruptions.",
+        "Both logs are now sampled at noon only."
+      ],
+      "key": 4,
+      "flip": "Continuous logs confirm the decline across all hours.",
+      "extra": "Both dashboards display weekly totals.",
+      "idea": "Sampling misses brief shortages.",
+      "rival": "Shortages genuinely fell but remain memorable.",
+      "test": "Compare continuous readings with the noon subset."
+    },
+    {
+      "id": "P20",
+      "domain": "Theatre",
+      "dots": [
+        "A play draws more standing ovations.",
+        "A lecture series receives more perfect ratings.",
+        "Return attendance is flat.",
+        "Only regulars get opening and survey invites."
+      ],
+      "key": 4,
+      "flip": "All visitors are sampled at random for both measures.",
+      "extra": "Both programmes offer printed souvenirs.",
+      "idea": "A loyal subset dominates feedback.",
+      "rival": "Performances improved for everyone.",
+      "test": "Compare reactions within unchanged audience groups."
+    },
+    {
+      "id": "P21",
+      "domain": "Computing",
+      "dots": [
+        "A help desk introduces automatic ticket routing.",
+        "A hospital library introduces subject-based shelving.",
+        "Easy requests speed up and mixed requests slow down.",
+        "Transfers restart the wait."
+      ],
+      "key": 4,
+      "flip": "Transfers preserve original priority across queues.",
+      "extra": "Each service adds a search box.",
+      "idea": "Repeated priority loss compounds waiting.",
+      "rival": "Mixed requests demand more work.",
+      "test": "Compare elapsed versus active work time under preserved priority."
+    },
+    {
+      "id": "P22",
+      "domain": "Food",
+      "dots": [
+        "A bakery reduces its displayed bread varieties.",
+        "A radio station shortens the displayed song list.",
+        "Requests for unusual items fall.",
+        "Unlisted items require a name."
+      ],
+      "key": 4,
+      "flip": "People can browse and request all items from a visible catalogue.",
+      "extra": "Both organisations change their opening announcements.",
+      "idea": "Discoverability suppresses latent demand.",
+      "rival": "Tastes shifted toward staples.",
+      "test": "Rotate visibility while keeping supply fixed."
+    },
+    {
+      "id": "P23",
+      "domain": "Transport",
+      "dots": [
+        "A ferry timetable adds a late sailing.",
+        "An online class adds a recorded session.",
+        "Early attendance drops in both systems.",
+        "Weekly trips and completions are flat."
+      ],
+      "key": 4,
+      "flip": "Weekly totals fall by the full early attendance loss.",
+      "extra": "Both services introduced reminder emails.",
+      "idea": "Users shift timing without abandoning the service.",
+      "rival": "Early users disengage completely.",
+      "test": "Follow anonymous cohorts across alternative sessions."
+    },
+    {
+      "id": "P24",
+      "domain": "Civic data",
+      "dots": [
+        "A city receives more reports of broken lamps.",
+        "A library records more damaged book reports.",
+        "Both launched one-tap reporting.",
+        "Independent inspections find unchanged damage rates."
+      ],
+      "key": 4,
+      "flip": "Inspectors identify a matching rise in damage rates.",
+      "extra": "Both campaigns feature volunteer groups.",
+      "idea": "Lower reporting effort changes observability.",
+      "rival": "More items were damaged.",
+      "test": "Repeat random inspections independent of reporting."
+    },
+    {
+      "id": "P25",
+      "domain": "Art",
+      "dots": [
+        "A gallery displays fewer works per room.",
+        "A recipe website displays fewer dishes per page.",
+        "Visitors spend longer on each item.",
+        "Total viewing time per session stays fixed."
+      ],
+      "key": 4,
+      "flip": "Total session time rises faster than time per item.",
+      "extra": "Both collections added artist biographies.",
+      "idea": "A fixed attention budget is divided fewer ways.",
+      "rival": "New material increases total engagement.",
+      "test": "Vary item count while holding content constant."
+    },
+    {
+      "id": "P26",
+      "domain": "Manufacturing",
+      "dots": [
+        "A workshop starts rewarding defect reports.",
+        "A spelling club awards points for finding mistakes.",
+        "Reported issues triple and confirmed unique issues barely change.",
+        "Multiple people can claim points for the same finding."
+      ],
+      "key": 4,
+      "flip": "Only the first verified report earns points.",
+      "extra": "Both groups publish weekly progress.",
+      "idea": "Duplicate reporting earns extra rewards.",
+      "rival": "Smaller faults now attract attention.",
+      "test": "Match issue identities before and after reward changes."
+    },
+    {
+      "id": "P27",
+      "domain": "Field research",
+      "dots": [
+        "A survey moves from daytime to evening interviews.",
+        "An observatory changes volunteer shifts to nights.",
+        "Participants now report much longer commutes.",
+        "Day shifts admit only locals."
+      ],
+      "key": 4,
+      "flip": "Both shifts draw from the same randomly assigned volunteer pool.",
+      "extra": "Both sites recently added refreshments.",
+      "idea": "Shift rules change who gets measured.",
+      "rival": "Travel time increases after dark.",
+      "test": "Compare within-person travel under both schedules."
+    },
+    {
+      "id": "P28",
+      "domain": "Games",
+      "dots": [
+        "A chess league adds a consolation round.",
+        "A poetry contest allows revisions.",
+        "More entrants receive awards.",
+        "The number of first-round winners is unchanged."
+      ],
+      "key": 4,
+      "flip": "Most additional awards go to first-round winners.",
+      "extra": "Both competitions extend registration.",
+      "idea": "Second chances create new paths to recognition.",
+      "rival": "Judges lowered first-round thresholds.",
+      "test": "Separate awards by round and original outcome."
+    },
+    {
+      "id": "P29",
+      "domain": "Geography",
+      "dots": [
+        "A map service corrects building coordinates.",
+        "A museum updates object locations.",
+        "Searches by exact address improve and neighbourhood searches worsen.",
+        "Both still use district boundaries from an earlier map."
+      ],
+      "key": 4,
+      "flip": "District boundaries are freshly verified against every updated point.",
+      "extra": "Both tools add zoom controls.",
+      "idea": "Updated points conflict with stale boundaries.",
+      "rival": "Users prefer older district names.",
+      "test": "Reclassify identical points using both boundary sets."
+    },
+    {
+      "id": "P30",
+      "domain": "Hospitality",
+      "dots": [
+        "A cafe shortens its menu.",
+        "A language class reduces its choice of projects.",
+        "Decisions become faster and fewer choices are later reversed.",
+        "They removed near-identical labels."
+      ],
+      "key": 4,
+      "flip": "Only clearly distinct options were removed.",
+      "extra": "Both groups display choices on cards.",
+      "idea": "Removing confusing labels prevents mistaken selections.",
+      "rival": "Any smaller set reduces deliberation.",
+      "test": "Compare same-size menus with distinct or overlapping names."
+    }
+  ]
+}

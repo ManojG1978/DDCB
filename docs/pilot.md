@@ -1,5 +1,7 @@
 # Running a blinded pilot
 
+Use the [operator handbook](fieldwork.md) to prepare worksheets, rejoin reviews and compare paired trials. The [offline validation report](validation.md) covers the practice data only.
+
 The numbers below are proposed logistics for a feasibility study. They are not a power calculation. No participants have been recruited.
 
 ## Freeze the design
@@ -49,6 +51,6 @@ Run these checks on separate paired files. Manually log expected versus observed
 
 Report exact coder agreement before reconciliation and ordinal Krippendorff alpha per rating axis with missing or undefined values disclosed. Check the same cases across systems and count missing responses, abstentions, controls, splits and unresolved outcomes. Compare human and model ratings with source labels masked. Run a stock explanation, a single-dot solver and random pairings as shortcut baselines.
 
-Average repeated runs within family. For a sufficiently large sample, resample whole families with replacement using the same sampled IDs for both systems, retaining all linked variants and repeats. Use 10,000 draws with a recorded seed and report percentile intervals for paired differences. For this tiny feasibility study show each family and leave-one-family-out sensitivity. Repeat with different panel sizes and the three weight profiles. These analyses are manual research tasks.
+Average repeated runs within family. For a sufficiently large sample, resample whole families with replacement using the same sampled IDs for both systems. Use 10,000 draws with a recorded seed and report percentile intervals for paired differences. For this tiny feasibility study show each family and leave-one-family-out sensitivity. The comparison command handles original families and paired repeats. Analyse variants, reviewer agreement, alternative panels and weight sensitivity separately.
 
 Withhold rankings when comparisons lack common coverage, coding disputes persist, panels reverse the conclusion or shortcut baselines match the result. Publish negative findings, exclusions, costs, versions and reviewer disagreement. Retire released families from hidden testing.
