@@ -3,6 +3,20 @@ on: [push, pull_request]
 permissions:
   contents: read
 jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: npm install --no-save --ignore-scripts --no-audit playwright@1.66.1
+      - run: node browser-check.cjs
+        env:
+          DDCB_BROWSER: chrome
   pilot:
     runs-on: ubuntu-latest
     steps:

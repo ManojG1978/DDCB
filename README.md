@@ -2,6 +2,19 @@
 
 Can a model find a useful connection that the person who wrote the question missed?
 
+**[Download the browser study desk](https://github.com/ManojG1978/DDCB/raw/refs/heads/main/DDCB.html)** · [Step-by-step instructions](docs/browser.md)
+
+Open the saved HTML file in Chrome. No account or software installation is needed for participants. Choose **Results → Explore fictional results** for a demonstration.
+
+| I want to… | Choose | What I need |
+|---|---|---|
+| Contribute a puzzle | Contribute | A study invitation and participant code |
+| Rate responses | Review | My assigned review sheet and reviewer code |
+| Understand the findings | Results | A scored v2 report or the fictional demo |
+| Collect private contributions | Organise | Study terms and a private return channel |
+
+The page works offline. Contributors send their encrypted downloads privately to the organiser. Review files and exported intake records are readable, so keep them protected. There is no hosted inbox. Study operators still use the [fieldwork tools](docs/fieldwork.md) to assign reviews and calculate scores.
+
 **Research preview · 30 practice families · 180 prompt variants · Python 3.10+ · offline by default**
 
 **Human contributors are central to DDCB.** Bring an observation that still puzzles you. Keep your own explanation separate so someone else can surprise you. The [printable worksheet](docs/worksheet.md) needs no programming. For an independent contribution, finish it before reading worked examples or talking to a model.

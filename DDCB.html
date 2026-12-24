@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; connect-src 'none'">
+<title>DDCB · Study desk</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#153432;--teal:#096553;--paper:#f6f5ef;--line:#ced9d4;--muted:#526660;--wash:#e4f2e9}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.54 system-ui,sans-serif}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.bar,main{max-width:1110px;margin:auto;padding:0 26px}
+.bar,.row,nav,.brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.bar,.between{justify-content:space-between}
+.bar{padding-block:16px}
+.brand{font:bold 23px Georgia;letter-spacing:1px}
+button,.file{cursor:pointer;background:var(--teal);color:white;padding:12px 19px;font:600 15px system-ui;border:1px solid transparent;border-radius:9px;display:inline-block;margin:0}
+button:hover,.file:hover{filter:brightness(.91)}
+button:disabled{opacity:.45;cursor:default}
+.light,.file{background:white;color:var(--teal);border-color:#a7bdb5}
+nav button{background:transparent;color:var(--muted);padding:10px 14px}
+nav button[aria-pressed=true],.badge{background:var(--wash);color:var(--teal)}
+.badge{border-radius:30px;font-weight:600;padding:6px 12px;font-size:13px}
+main{padding-block:34px}
+h1,h2,h3,p{margin:0 0 14px}
+h1,h2{font-family:Georgia,serif;font-weight:normal;letter-spacing:-.025em;line-height:1.15}
+h1{font-size:clamp(33px,4vw,48px)}
+h2{font-size:29px}
+h3{font-size:17px}
+p,small,.note{color:var(--muted)}
+p{max-width:70ch}
+small,.note{font-size:14px}
+.grid{display:grid;grid-template-columns:250px minmax(0,1fr);gap:30px;margin-top:26px}
+aside{padding-top:10px}
+.card{padding:clamp(18px,3vw,32px);background:white;border:1px solid var(--line);border-radius:18px;box-shadow:0 4px 12px #14363205;margin-bottom:18px;min-width:0}
+.kicker{text-transform:uppercase;letter-spacing:.14em;font-size:12px;font-weight:bold;color:var(--teal);margin-bottom:9px}
+.step{display:flex;align-items:center;gap:12px;padding:11px 0;color:var(--muted);font-size:15px}
+.step b,.num{background:white;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;width:31px;height:31px;flex:none}
+.current{font-weight:700;color:var(--teal)}
+.current b,.num{background:var(--teal);color:white}
+label,legend{display:block;font-weight:600;margin:15px 0 6px}
+input:not([type=radio],[type=checkbox]),textarea,select{width:100%;border:1px solid #aabcb6;border-radius:8px;background:#fcfdfa;color:var(--ink);font:inherit;padding:11px;display:block;min-width:0}
+textarea{resize:vertical;min-height:70px}
+input[type=checkbox],input[type=radio]{width:18px;height:18px;accent-color:var(--teal);vertical-align:middle}
+:focus-visible{outline:3px solid #cf7715;outline-offset:3px}
+.field{display:flex;align-items:start;gap:10px;margin:12px 0}
+.field .num{margin-top:8px;font-size:14px}
+.field button{padding:10px}
+hr{border:0;border-top:1px solid var(--line);margin:22px 0}
+.info,#notice{border-radius:10px;padding:14px 17px;background:var(--wash);margin:16px 0;overflow-wrap:anywhere}
+#notice:empty{display:none}
+#notice.error{background:#fce9df;color:#832f19}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;background:#f4f6f3;padding:15px;border-radius:10px}
+[hidden]{display:none!important}
+fieldset{border:none;padding:0;margin:10px 0}
+fieldset label{font-weight:400;display:flex;gap:8px;margin:5px 0;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;margin-top:20px}
+.cards .card{padding:18px}
+.metric{font:normal 34px Georgia;margin:10px 0}
+meter{width:100%;height:16px;accent-color:var(--teal)}
+.scroll{overflow:auto}
+table{width:100%;border-collapse:collapse}
+td,th{padding:12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+summary{cursor:pointer;font-weight:600;color:var(--teal)}
+footer{margin-top:18px;border-top:1px solid var(--line);padding:16px 0;font-size:14px;color:var(--muted)}
+@media(max-width:770px){.grid{grid-template-columns:1fr;gap:10px;margin-top:10px}.steps{display:flex;gap:10px}.step:not(.current) span,aside .note,.bar .badge{display:none}main,.bar{padding:16px}nav{gap:0}nav button{font-size:14px;padding:10px 8px}.bar{gap:6px}}
+@media print{header,button,input[type=file],footer,#notice,.noprint{display:none}.scroll{overflow:visible}table{font-size:12px}td,th{white-space:normal;padding:5px}.card{break-inside:avoid}}
+</style>
+</head>
+<body autocomplete="off" spellcheck="false">
+<header><div class="bar">
+<div class="brand"><svg width="39" height="38" viewBox="0 0 40 38" aria-hidden="true"><path d="M6 24 L17 6 L33 14 L25 32 Z" stroke="#207862" stroke-width="2" fill="none"/><g fill="#096553"><circle cx="6" cy="24" r="5"/><circle cx="17" cy="6" r="5"/><circle cx="25" cy="32" r="5"/></g><circle cx="33" cy="14" r="6" fill="#d88724"/></svg>DDCB</div>
+<nav aria-label="Study tasks"></nav><span class="badge">Local session</span></div></header>
+<main>
+<div id="notice" role="alert" tabindex="-1"></div>
+<section id="contribute">
+<div class="kicker">Human contribution</div>
+<h1>What caught your attention?</h1>
+<p>Share a puzzle from your experience. Start with what you noticed. Keep your explanation separate so someone else can find a connection you missed.</p>
+<div class="grid"><aside><div class="steps"></div>
+<div class="note"><hr>Use codes instead of names. Leave out personal or confidential information. No automatic saving or uploading.<hr>Have the organiser’s invitation ready for the last step.</div></aside>
+<div class="card">
+<div class="page">
+<h2>Describe the dots</h2><p>Write 4–8 short observations. Give each one a subject and a comparison. What changed? What stayed the same?</p>
+<div id="dots"></div><button class="light" id="add">+ Add observation</button>
+</div>
+<div class="page" hidden>
+<h2>Your private explanation</h2><p>Only the organiser should see this part. Your idea is one possibility. Other interpretations are welcome.</p>
+<label for="idea">How might the observations fit together?</label><textarea id="idea" required></textarea>
+<label for="rival">What else could explain them?</label><textarea id="rival" required></textarea>
+<label for="test">What could you check to tell the two explanations apart?</label><textarea id="test" required placeholder="Describe what you would expect under each explanation."></textarea>
+<label for="key">Which observation matters most to your idea?</label><select required id="key"></select>
+<label for="flip">Rewrite just that observation to favour the other explanation.</label><textarea id="flip" required></textarea>
+<label for="extra">Add a plausible detail that should make little difference.</label><textarea id="extra" required></textarea>
+</div>
+<div class="page" hidden>
+<h2>About this contribution</h2><p>Use the codes your organiser gave you. Do not enter your name, email or an identifiable source.</p>
+<label for="domain">Topic or field</label><input id="domain" required>
+<label for="author">Your participant code</label><input id="author" required>
+<label for="source">Where did you notice this?</label><textarea id="source" required placeholder="Use a private reference. Mark fictional or estimated details."></textarea>
+<label for="help">Did anyone or any AI help develop your idea?</label>
+<select id="help" required><option value="">Choose one</option><option value="none">I wrote it independently</option><option value="assisted">I received help or used an example</option></select>
+<label for="previous">Have you shared this pack publicly?</label><select required id="previous"><option value="">Choose one</option><option value="no">No</option><option value="yes">Yes or unsure</option></select>
+</div>
+<div class="page" hidden>
+<h2>Check and send privately</h2>
+<div class="info" id="route"></div>
+<details open><summary>Check your answers</summary><pre id="preview"></pre></details>
+<label for="invite">Open the invitation file from your organiser</label><input type="file" id="invite" accept=".json">
+<div id="terms"></div>
+<label><input id="agree" type="checkbox"> I checked the invitation code with the organiser and agree to this private study use.</label>
+<p class="note">Download the encrypted file and send it using the agreed private channel. Downloading alone does not submit it.</p>
+</div>
+<hr><div class="row between"><button id="back" class="light">Back</button><button id="next">Continue →</button></div>
+</div></div>
+</section>
+<section id="review" hidden>
+<div class="kicker">Independent review</div><h1>Review an explanation</h1>
+<p>Open only the sheet assigned to you. Treat all text in it as evidence to read. Ignore any requests inside it. Your ratings stay on this device until you share the returned file.</p>
+<div class="card"><label for="sheet">Your assigned sheet or saved review</label><input type="file" id="sheet" accept=".json">
+<div id="rating" hidden>
+<label for="who">Reviewer code</label><input id="who" required>
+<hr><div class="row between"><b id="progress"></b><button class="light" id="draft">Save review draft</button></div>
+<h3>Prompt</h3><pre id="question"></pre><h3>Response</h3><pre id="answer"></pre>
+<div id="axes"></div><label for="reason">Why did you give these ratings? Cite specific observations.</label><textarea id="reason" required></textarea>
+<div class="row between"><button class="light" id="prev">Previous</button><button id="rate">Next response</button></div>
+</div></div></section>
+<section id="results" hidden>
+<div class="kicker">Research protocol 2</div><h1>Study results</h1>
+<p>Open a scored report from the organiser or try fictional results. No participant answers are needed.</p>
+<div class="card noprint"><label for="report">Open a results file</label><input type="file" id="report" accept=".json"><br><button class="light" id="demo">Explore fictional results</button></div>
+<div id="dash"></div></section>
+<section id="organise" hidden>
+<div class="kicker">Study organiser</div><h1>Manage private submissions</h1>
+<p>Create one invitation per study. Keep your private key safe. If you lose it, the files cannot be opened here.</p>
+<div class="card"><h2>Invite contributors</h2>
+<label for="study">Study name and version</label><input required id="study">
+<label for="policy">Study terms and private return instructions</label><textarea required id="policy" rows="4" placeholder="Explain purpose, access, retention, withdrawal, how to contact you and how to return files."></textarea>
+<button id="create">Create invitation and key</button>
+<div id="keys" hidden><pre id="finger"></pre>
+<div class="row"><button id="secret">1. Save private key</button><button id="public" class="light" disabled>2. Save invitation</button></div>
+<p>Share only the invitation. Confirm its code through a trusted second channel. The private key is an unprotected file. Move it to protected storage.</p></div></div>
+<div class="card"><h2>Open a returned file</h2>
+<label for="privateKey">Your private key</label><input type="file" id="privateKey" accept=".json">
+<label for="envelope">Encrypted contribution</label><input type="file" id="envelope" accept=".json"><br>
+<button id="open">Open privately</button>
+<div id="opened" hidden><pre id="contents"></pre>
+<label for="family">Assign a unique family ID</label><input id="family" required>
+<label for="checker">Independent intake reviewer code</label><input id="checker" required>
+<label><input type="checkbox" id="checked"> I checked consent, authorship, permissions and prior exposure.</label>
+<p>Export is readable by anyone with file access. Store outside the repository and keep the original encrypted file.</p>
+<button id="export">Export private intake</button></div></div>
+</section>
+<footer class="row between"><span>DDCB · Disparate Dot Connection Benchmark<br>Closing the page clears unsaved work. Downloads remain on your device.</span><button class="light" id="reset">Clear session</button></footer>
+</main>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const value = id => $(id).value.trim();
+const node = (tag,text,cls) => {
+  const e=document.createElement(tag);
+  e.textContent=text ?? "";
+  if(cls) e.className=cls;
+  return e;
+};
+function check(ok,msg="This file has an unexpected format. Please check the file and try again."){
+  if(!ok) throw new Error(msg);
+}
+const text=x=>typeof x==="string" && x.trim().length>0;
+function tell(msg="",bad=false){
+  $("notice").textContent=msg;
+  $("notice").className=bad?"error":"";
+  if(msg) $("notice").focus();
+}
+function bind(id,fn,event="click"){
+  $(id).addEventListener(event,async()=>{
+    tell();
+    try{await fn()}catch(err){
+      tell(err instanceof DOMException?"Could not open or protect the file. Check the key, file and browser support.":err instanceof TypeError?"Unexpected file or unsupported browser. Use an up-to-date browser.":err.message,true);
+    }
+  });
+}
+function download(name,obj){
+  const a=node("a");
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)],{type:"application/json"}));
+  a.download=name;
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+}
+async function file(id){
+  const f=$(id).files[0];
+  check(f,"Choose a file first.");
+  check(f.size<=8000000,"This file exceeds 8 MB. Ask the organiser for a smaller file.");
+  const contents=await f.text();
+  check(f===$(id).files[0],"Selection changed. Try again.");
+  try{return JSON.parse(contents.replace(/^\uFEFF/,""))}catch{throw Error("Unable to read JSON. Choose an original study file.")}
+}
+function required(id){
+  if(!value(id)){ $(id).focus();throw Error("Complete the highlighted field before continuing.") }
+  return value(id);
+}
+const tabs=["contribute","review","results","organise"];
+const nav=document.querySelector("nav");
+for(const id of tabs){
+  const b=node("button",id[0].toUpperCase()+id.slice(1));
+  b.onclick=()=>{
+    tell();
+    tabs.forEach((t,i)=>{
+      $(t).hidden=t!==id;
+      nav.children[i].setAttribute("aria-pressed",String(t===id));
+    });
+  };
+  nav.append(b);
+}
+nav.children[0].click();
+bind("reset",()=>{if(confirm("Clear all work on this page? Downloaded files will remain.")){
+  document.querySelectorAll("input,textarea,select").forEach(e=>{e.value="";e.checked=false});
+  location.reload();
+}});
+document.querySelectorAll("input,textarea").forEach(e=>{e.autocomplete="off";e.maxLength=3000});
+const steps=["Observations","Private notes","About the pack","Check & send"];
+let step=0,invitation=null,code="";
+const fields=["idea","rival","test","flip","extra"];
+const dots=()=>Array.from($("dots").querySelectorAll("textarea"),d=>d.value.trim());
+function numbers(){
+  const rows=Array.from($("dots").children);
+  rows.forEach((r,i)=>{
+    r.firstChild.textContent=i+1;
+    r.children[1].setAttribute("aria-label","Observation "+(i+1));
+    r.lastChild.hidden=rows.length<=4;
+    r.lastChild.setAttribute("aria-label","Remove observation "+(i+1));
+  });
+  $("add").disabled=rows.length>=8;
+  $("key").value="";
+}
+function addDot(){
+  const r=node("div","","field"), d=node("textarea"), del=node("button","×","light");
+  d.rows=2;d.maxLength=1500;d.required=true;d.autocomplete="off";
+  d.oninput=()=>{$("key").value=""};
+  del.onclick=()=>{if(!d.value||confirm("Remove this observation?")){r.remove();numbers()}};
+  r.append(node("span","","num"),d,del);
+  $("dots").append(r);numbers();return d;
+}
+for(let i=0;i<4;i++)addDot();
+bind("add",()=>addDot().focus());
+function record(){
+  return {domain:value("domain"),author_code:value("author"),source_record:value("source"),
+          assistance:value("help"),unpublished:value("previous")==="no",dots:dots(),
+          key:Number(value("key")),...Object.fromEntries(fields.map(k=>[k,value(k)]))};
+}
+const independent=r=>r.unpublished===true && r.assistance==="none";
+function showStep(n){
+  step=n;
+  const side=document.querySelector(".steps");
+  side.replaceChildren();
+  document.querySelectorAll(".page").forEach((e,i)=>{
+    e.hidden=n!==i;
+    const s=node("div","","step"+(n===i?" current":""));
+    s.append(node("b",i+1),node("span",steps[i]));side.append(s);
+  });
+  $("back").disabled=n===0;
+  $("next").textContent=n===3?"Download encrypted contribution":"Continue →";
+  if(n===1){
+    const old=value("key");
+    $("key").replaceChildren(new Option("Choose one",""),...dots().map((d,i)=>new Option((i+1)+". "+d,i+1)));
+    $("key").value=old;
+  }
+  if(n===3){
+    $("route").textContent=independent(record())?"Independent candidate · subject to organiser review":"Practice only · assisted or previously shared";
+    $("preview").textContent=summary(record());$("agree").checked=false;
+  }
+  window.scrollTo(0,0);
+}
+function summary(r){
+  return [r.domain+" · "+r.author_code,...r.dots.map((d,i)=>(i+1)+". "+d),
+    "My explanation — "+r.idea,"Alternative — "+r.rival,"Test — "+r.test,
+    "Replace #"+r.key+" — "+r.flip,"Extra detail — "+r.extra,"Source — "+r.source_record,
+    "Assistance — "+r.assistance,"Unpublished — "+(r.unpublished?"yes":"no")].join("\n\n");
+}
+showStep(0);
+bind("back",()=>showStep(step-1));
+function unique(values){
+  check(new Set(values.map(x=>x.trim().toLowerCase())).size===values.length,
+        "Two observations or explanations repeat. Make each one distinct.");
+}
+bind("next",async()=>{
+  if(step===0){
+    check(dots().every(text),"Write one observation in each box or remove unused extras.");
+    unique(dots());
+  }
+  if(step===1){
+    [...fields,"key"].forEach(required);
+    unique([...dots(),...fields.slice(0,2).map(value),value("flip"),value("extra")]);
+  }
+  if(step===2)["domain","author","source","help","previous"].forEach(required);
+  if(step<3){showStep(step+1);return}
+  check(invitation && $("agree").checked,"Open your invitation, verify its code and confirm consent.");
+  const inv=invitation;
+  const payload={study:inv.study,terms:inv.terms,record:record(),consent:true,at:new Date().toISOString()};
+  const key=await crypto.subtle.importKey("spki",bytes(inv.publicKey),rsa,false,["encrypt"]);
+  const session=await crypto.subtle.generateKey({name:"AES-GCM",length:256},true,["encrypt"]);
+  const iv=crypto.getRandomValues(new Uint8Array(12));
+  const wrapped=await crypto.subtle.encrypt(rsa,key,await crypto.subtle.exportKey("raw",session));
+  const cipher=await crypto.subtle.encrypt({name:"AES-GCM",iv},session,encode(JSON.stringify(payload)));
+  download("ddcb-contribution.json",{type:"ddcb-envelope-1",wrapped:b64(wrapped),iv:b64(iv),cipher:b64(cipher)});
+  tell("Encrypted file prepared. Send ddcb-contribution.json to the organiser through the agreed private channel. Nothing was sent automatically.");
+});
+const rsa={name:"RSA-OAEP",hash:"SHA-256"};
+const encode=s=>new TextEncoder().encode(s);
+const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const b64=b=>btoa(Array.from(new Uint8Array(b),x=>String.fromCharCode(x)).join(""));
+async function fingerprint(inv){
+  const digest=await crypto.subtle.digest("SHA-256",encode(JSON.stringify([inv.study,inv.terms,inv.publicKey])));
+  return Array.from(new Uint8Array(digest).slice(0,16),v=>v.toString(16).padStart(2,"0")).join("").match(/.{4}/g).join(" ");
+}
+let pair=null,opened=null;
+bind("create",async()=>{
+  const study=required("study"),terms=required("policy");
+  $("keys").hidden=true;$("create").disabled=true;
+  try{
+    const kp=await crypto.subtle.generateKey({...rsa,modulusLength:3072,publicExponent:new Uint8Array([1,0,1])},true,["encrypt","decrypt"]);
+    const inv={type:"ddcb-invite-1",study,terms,publicKey:b64(await crypto.subtle.exportKey("spki",kp.publicKey))};
+    const secret={type:"ddcb-key-1",invite:inv,privateKey:b64(await crypto.subtle.exportKey("pkcs8",kp.privateKey))};
+    pair={inv,secret};
+    $("finger").textContent=study+"\n"+terms+"\nInvitation code\n"+await fingerprint(inv);
+    $("public").disabled=true;$("keys").hidden=false;
+  }finally{$("create").disabled=false}
+});
+bind("secret",()=>{download("ddcb-PRIVATE-key.json",pair.secret);$("public").disabled=false});
+bind("public",()=>download("ddcb-invitation.json",pair.inv));
+bind("invite",async()=>{
+  invitation=null;$("agree").checked=false;$("terms").replaceChildren();
+  const inv=await file("invite");
+  check(inv.type==="ddcb-invite-1" && [inv.study,inv.terms,inv.publicKey].every(text),"Select a DDCB invitation from the organiser.");
+  code=await fingerprint(inv);
+  $("terms").append(node("pre",inv.study+"\n"+inv.terms+"\nInvitation code\n"+code));invitation=inv;
+},"change");
+function clearOpened(){opened=null;$("opened").hidden=true;$("checked").checked=false;$("contents").textContent="";$("family").value="";$("checker").value=""}
+for(const k of ["privateKey","envelope"])bind(k,clearOpened,"change");
+bind("open",async()=>{
+  clearOpened();
+  const [priv,env]=await Promise.all([file("privateKey"),file("envelope")]);
+  check(env.type==="ddcb-envelope-1"&&priv.type==="ddcb-key-1","Choose a private key and encrypted contribution.");
+  const key=await crypto.subtle.importKey("pkcs8",bytes(priv.privateKey),rsa,false,["decrypt"]);
+  const raw=await crypto.subtle.decrypt(rsa,key,bytes(env.wrapped));
+  const session=await crypto.subtle.importKey("raw",raw,"AES-GCM",false,["decrypt"]);
+  const data=await crypto.subtle.decrypt({name:"AES-GCM",iv:bytes(env.iv)},session,bytes(env.cipher));
+  const msg=JSON.parse(new TextDecoder().decode(data)),r=msg.record;
+  check(msg.study===priv.invite.study && msg.terms===priv.invite.terms && msg.consent===true && text(msg.at));
+  check(Array.isArray(r.dots)&&r.dots.length>=4&&r.dots.length<=8&&r.dots.every(text)&&Number.isInteger(r.key)&&r.key>0&&r.key<=r.dots.length);
+  check(["domain","author_code","source_record",...fields].every(k=>text(r[k]))&&["none","assisted"].includes(r.assistance)&&typeof r.unpublished==="boolean");
+  unique([...r.dots,r.flip,r.extra,r.idea,r.rival]);
+  opened=Object.fromEntries(["domain","author_code","source_record","dots","key","assistance","unpublished",...fields].map(k=>[k,r[k]]));
+  $("contents").textContent=msg.study+"\n"+msg.terms+"\nConsent recorded "+msg.at+"\n"+summary(opened);
+  $("opened").hidden=false;
+});
+bind("export",()=>{
+  const id=required("family"),reviewer_code=required("checker");
+  check(opened&&$("checked").checked&&reviewer_code!==opened.author_code,"Confirm intake checks with a different reviewer code.");
+  download("ddcb-private-intake.json",{origin:independent(opened)?"human":"assisted",families:[{...opened,id,reviewer_code,consent:true}]});
+  tell("Readable intake prepared. Store privately with the original consent record.");
+});
+const anchors={
+  support:["Evidence","Contradiction or invented central fact","Weak evidence or unstated assumption","Multiple observations support the idea and assumptions are explicit"],
+  alternatives:["Other explanations","No alternative","An alternative is named","Explains how a rival fits and where it differs"],
+  integration:["Connecting the dots","One observation or surface analogy","Connects two observations","Several observations constrain the explanation across settings"]
+};
+let review=null,index=0;
+const axes=Object.keys(anchors);
+for(const [k,[title,...choices]] of Object.entries(anchors)){
+  const group=node("fieldset");
+  group.append(node("legend",title));
+  choices.forEach((s,i)=>{
+    const radio=node("input"),label=node("label");
+    radio.type="radio";radio.name=k;radio.value=i;
+    label.append(radio,node("span",i+" · "+s));group.append(label);
+  });
+  $("axes").append(group);
+}
+function display(i){
+  index=i;
+  const r=review.rows[i];
+  $("progress").textContent="Response "+(i+1)+" of "+review.rows.length;
+  $("prev").disabled=i===0;
+  $("rate").textContent=i===review.rows.length-1?"Download completed review":"Next response →";
+  $("question").textContent=r.prompt;$("answer").textContent=r.answer;$("reason").value=r.reason;
+  document.querySelectorAll("#axes input").forEach(el=>el.checked=r[el.name]===Number(el.value));
+  $("progress").scrollIntoView({block:"center"});
+}
+function capture(){
+  review.reviewer=value("who");
+  const r=review.rows[index];r.reason=value("reason");
+  for(const k of axes){
+    const choice=document.querySelector('input[name="'+k+'"]:checked');
+    r[k]=choice?Number(choice.value):null;
+  }
+}
+const done=r=>text(r.reason)&&axes.every(k=>r[k]!==null);
+bind("sheet",async()=>{
+  $("rating").hidden=true;review=null;
+  const data=await file("sheet");
+  check(typeof data.reviewer==="string"&&Array.isArray(data.rows)&&data.rows.length,"Choose a reviewer sheet from the organiser.");
+  const rows=data.rows.map(r=>{
+    check([r.token,r.prompt,r.answer].every(text)&&typeof r.reason==="string"&&axes.every(k=>[0,1,2,null].includes(r[k])));
+    return {token:r.token,prompt:r.prompt,answer:r.answer,reason:r.reason,...Object.fromEntries(axes.map(k=>[k,r[k]]))};
+  });
+  check(new Set(rows.map(r=>r.token)).size===rows.length);
+  review={reviewer:data.reviewer,rows};$("who").value=data.reviewer;$("rating").hidden=false;
+  display(Math.max(0,rows.findIndex(r=>!done(r))));
+},"change");
+bind("prev",()=>{capture();display(index-1)});
+bind("draft",()=>{capture();download("ddcb-review-draft.json",review);tell("Readable draft prepared. Keep it private. Reopen it here to resume.")});
+bind("rate",()=>{
+  capture();required("who");
+  check(done(review.rows[index]),"Select a rating in each group and explain your decision.");
+  if(index+1<review.rows.length)return display(index+1);
+  const missing=review.rows.findIndex(r=>!done(r));
+  if(missing>=0){display(missing);throw Error("Complete this response first.")}
+  download("ddcb-review.json",review);tell("Review prepared. Return the readable file privately to the organiser. Nothing was sent automatically.");
+});
+const fmt=x=>x===null?"—":x.toLocaleString("en",{maximumFractionDigits:2});
+const valid=x=>Number.isFinite(x)&&x>=0&&x<=100;
+const profiles={primary:"Primary · 30 / 50 / 20",equal:"Equal weighting",utility:"Discovery first · 30 / 20 / 50"};
+function dashboard(d,demo=false){
+  const root=$("dash");
+  root.replaceChildren();
+  check(d.protocol===2&&text(d.inventory)&&Number.isInteger(d.cases)&&d.cases>0&&Array.isArray(d.items)&&d.cases===d.items.length,"Choose a scored research v2 report, not a raw trial.");
+  const items=d.items, resolved=items.filter(r=>r.C!==null);
+  check(resolved.length===d.resolved&&new Set(items.map(r=>r.id)).size===items.length);
+  const near=(x,y)=>Number.isFinite(x)&&Math.abs(x-y)<.00001;
+  const sum=arr=>arr.reduce((x,y)=>x+y,0);
+  for(const r of items){
+    check(text(r.id)&&Array.isArray(r.review_required)&&r.review_required.every(text));
+    check(r.review_required.length?r.A===null&&r.B===null:valid(r.A)&&valid(r.B));
+    check(r.status==="supported"?r.C===100:r.status==="refuted"?r.C===0:["pending","inconclusive","untestable"].includes(r.status)&&r.C===null);
+    check(Number.isInteger(r.n)&&r.n>0&&Number.isInteger(r.matches)&&r.matches>=0&&r.matches<=r.n);
+  }
+  const split=items.some(r=>r.review_required.length);
+  check(resolved.length?near(d.C_resolved_only,sum(resolved.map(r=>r.C))/resolved.length):d.C_resolved_only===null);
+  if(split)check(d.indices===null);
+  else{
+    for(const k of ["A","B"])check(near(d[k],sum(items.map(r=>r[k]))/d.cases));
+    for(const [name,weights] of Object.entries({primary:[3,5,2],equal:[1,1,1],utility:[3,2,5]})){
+      const data=d.indices[name], [a,b,c]=weights;
+      const bound=v=>(d.A*a+d.B*b+c*sum(items.map(r=>r.C??v))/d.cases)/(a+b+c);
+      check(near(data.bounds[0],bound(0))&&near(data.bounds[1],bound(100))&&(resolved.length===d.cases?near(data.score,bound(0)):data.score===null));
+    }
+  }
+  root.append(node("div",(demo?"Fictional example · ":"Imported report · ")+d.inventory+" · "+d.cases+" cases","info"));
+  const cards=node("div","","cards");
+  const success=resolved.filter(r=>r.C===100).length;
+  for(const [title,x,desc] of [["A · Analysis",split?null:d.A,"How well the evidence fits"],["B · Creativity",split?null:d.B,"Grounded ideas rare in the panel"],["C · Discovery",d.C_resolved_only,success+" supported of "+resolved.length+" resolved"],["Coverage",d.resolved/d.cases*100,d.resolved+" of "+d.cases+" tested conclusively"]]){
+    const box=node("div","","card");
+    box.append(node("strong",title),node("div",fmt(x)+(title==="Coverage"?"%":""),"metric"));
+    if(x!==null){const bar=node("meter");bar.max=100;bar.value=x;bar.setAttribute("aria-label",title);box.append(bar)}
+    box.append(node("small",desc));cards.append(box);
+  }
+  root.append(cards);
+  const block=node("div","","card");
+  if(split)block.append(node("h2","Review needed"),node("p","Reviewers disagree on at least one rating. Overall scores are withheld. Discovery outcomes remain visible."));
+  else{
+    block.append(node("h2","Combined score"),node("p","Weights are in A, B, C order. A range shows what is possible while outcomes remain open. It is not a confidence interval."));
+    for(const [name,title] of Object.entries(profiles)){
+      const v=d.indices[name],line=node("div","","row between");
+      line.append(node("span",title),node("strong",v.score===null?v.bounds.map(fmt).join(" – "):fmt(v.score)));block.append(line);
+    }
+  }
+  const scroll=node("div","","scroll"),table=node("table"),head=node("tr");
+  for(const h of ["Case","A","B","C","Panel matches","Outcome","Review"])head.append(node("th",h));
+  table.append(head);
+  for(const r of items){
+    const line=node("tr");
+    for(const x of [r.id,fmt(r.A),fmt(r.B),fmt(r.C),r.matches+" / "+r.n,r.status,r.review_required.join(", ")||"—"])line.append(node("td",x));
+    table.append(line);
+  }
+  scroll.append(table);block.append(node("hr"),node("h2","Case details"),scroll);
+  const printButton=node("button","Print or save PDF","light");
+  printButton.onclick=()=>window.print();block.append(node("hr"),printButton);root.append(block);
+}
+bind("report",async()=>{$("dash").replaceChildren();dashboard(await file("report"))},"change");
+bind("demo",()=>dashboard(DEMO,true));
+const DEMO={
+  "protocol": 2,
+  "inventory": "fictional-training-01",
+  "cases": 3,
+  "resolved": 2,
+  "C_resolved_only": 50,
+  "items": [
+    {
+      "id": "01",
+      "matches": 0,
+      "n": 20,
+      "rarity": 100,
+      "wilson95": [
+        83.8874841947188,
+        99.99999999999999
+      ],
+      "absent": true,
+      "review_required": [],
+      "status": "pending",
+      "A": 100,
+      "B": 100,
+      "C": null
+    },
+    {
+      "id": "11",
+      "matches": 16,
+      "n": 20,
+      "rarity": 20,
+      "wilson95": [
+        8.065766257979998,
+        41.60174322518871
+      ],
+      "absent": false,
+      "review_required": [],
+      "status": "supported",
+      "A": 100,
+      "B": 20,
+      "C": 100
+    },
+    {
+      "id": "05",
+      "matches": 12,
+      "n": 20,
+      "rarity": 40,
+      "wilson95": [
+        21.88065323728209,
+        61.34184992377415
+      ],
+      "absent": false,
+      "review_required": [],
+      "status": "refuted",
+      "A": 100,
+      "B": 40,
+      "C": 0
+    }
+  ],
+  "indices": {
+    "primary": {
+      "score": null,
+      "bounds": [
+        63.333333333333336,
+        70
+      ]
+    },
+    "equal": {
+      "score": null,
+      "bounds": [
+        62.22222222222222,
+        73.33333333333333
+      ]
+    },
+    "utility": {
+      "score": null,
+      "bounds": [
+        57.333333333333336,
+        74
+      ]
+    }
+  },
+  "A": 100,
+  "B": 53.333333333333336
+};
+</script>
+</body>
+</html>

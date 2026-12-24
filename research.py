@@ -94,9 +94,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("inventory")
     parser.add_argument("trial")
+    parser.add_argument("--out", help="Create a new UTF-8 results file for the browser dashboard")
     args = parser.parse_args()
     try:
-        print(json.dumps(report(read(args.inventory), read(args.trial)), indent=2))
+        payload = json.dumps(report(read(args.inventory), read(args.trial)), indent=2)
+        if args.out:
+            with open(args.out, "x", encoding="utf-8") as dest:
+                dest.write(payload + "\n")
+        else:
+            print(payload)
     except (KeyError, TypeError, ValueError, OSError, AttributeError) as exc:
         parser.error(f"Invalid research record: {exc}")
 
