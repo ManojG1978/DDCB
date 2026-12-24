@@ -15,3 +15,8 @@ practice-bundle.json
 practice-panel/
 request-*.json
 response-*.json
+ddcb-*.json
+sheet-*.json
+PRIVATE.json
+adjudication.json
+node_modules/

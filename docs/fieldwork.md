@@ -1,5 +1,7 @@
 # Operator handbook
 
+The [browser study desk](browser.md) supports encrypted submissions, private intake export, assigned review sheets and viewing results. To create a dashboard file, append `--out ../study/results.json` to a research.py command. Each output must have a fresh filename.
+
 Start with the [pilot plan](pilot.md). The commands below are offline. Use the repository root as the current directory. Store private files in a separate access-controlled folder outside the checkout. Never give a solver the repository, manifest, full bundle, labels, filenames or private worksheet. Keep author, solver, coder, reviewer and verifier roles separate.
 
 ## 1. Transcribe an independent human family

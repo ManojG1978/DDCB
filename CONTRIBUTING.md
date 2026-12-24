@@ -1,5 +1,9 @@
 # Contributing to DDCB
 
+Non-technical participants can use the [browser guide](docs/browser.md). Never attach real contributions, keys or completed reviews to a GitHub issue or pull request.
+
+For browser changes run the optional Chrome rehearsal with Node.js and Playwright available. From the root run `node browser-check.cjs`. Use `DDCB_BROWSER=chrome` for installed Chrome or install Playwright's Chromium. The rehearsal creates temporary fictional keys and files and checks the local browser workflow against Python. Do not use a personal browser profile or live study records.
+
 ## Human research families
 
 Start with the [blank worksheet](docs/worksheet.md) and [author guide](docs/authoring.md). Keep the original outside the checkout. Return it only to the study organiser through the agreed private channel. Without one, retain it locally. Do not post research submissions in issues or pull requests. An offline operator can use the [intake instructions](docs/fieldwork.md). A human must check provenance, permission and overlap before admission.
