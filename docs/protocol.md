@@ -1,4 +1,6 @@
-# Measuring an idea the author missed
+# Practice v1 · measuring an idea the author missed
+
+Use this rubric for the original ddcb.py demonstration. For independent panel rarity and verified outcomes use [research v2](research.md).
 
 ## Before collecting responses
 

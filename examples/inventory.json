@@ -1,0 +1,26 @@
+{
+  "version": "fictional-training-01",
+  "cases": [
+    {
+      "id": "01",
+      "counts": {
+        "attention": 15,
+        "practice": 5
+      }
+    },
+    {
+      "id": "11",
+      "counts": {
+        "batching": 16,
+        "staffing": 4
+      }
+    },
+    {
+      "id": "05",
+      "counts": {
+        "cues": 12,
+        "experience": 8
+      }
+    }
+  ]
+}
