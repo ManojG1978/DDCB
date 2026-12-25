@@ -128,7 +128,7 @@ export async function operate(db,b,env,owner){
     return {sources:sources.filter(x=>{
       const d=JSON.parse(x.draft);
       return d.assistance==="none"&&d.unpublished;
-    }).map(({id,study,code,draft})=>({id,study,code,prompt:referencePrompt(id,JSON.parse(draft).dots)}))};
+    }).map(({id,study,code,draft})=>({id,study,code,organiser:id.startsWith("self-"),prompt:referencePrompt(id,JSON.parse(draft).dots)}))};
   }
   if(b.op==="list")return {providers,studies:(await db.prepare("SELECT study FROM rounds ORDER BY study").all()).results.map(s=>s.study)};
   const study=code(b.study);
