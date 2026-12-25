@@ -165,14 +165,16 @@ function Result({task}){
   const family=task.result.families[0];
   const payload={origin:task.result.origin,families:[{...family,id:id.trim(),reviewer_code:checker.trim()}]};
   return <>
-    <h2>{task.result.origin==="human"?"Independent candidate":"Practice only"}</h2>
+    <h2>{task.result.origin==="organiser"?"Organiser contribution · feasibility only":task.result.origin==="human"?"Independent candidate":"Practice only"}</h2>
     <p>Check provenance, rights, consent and public overlap before admission. Give solvers only the observations after screening.</p>
     {family.dots.map((d,i)=><p key={i}>{i+1}. {d}</p>)}
     <Copy title="Copy observations only" value={family.dots.join("\n")}/>
     <h3>Private notes</h3><pre>{JSON.stringify(family,null,2)}</pre>
+    {task.result.origin!=="organiser"&&<>
     <Input title="Family ID" short value={id} change={identify}/>
     <Input title="Independent intake reviewer code" short value={checker} change={set}/>
     {id.trim()&&checker.trim()&&checker.trim().toUpperCase()!==task.code&&<Copy title="Copy private intake" value={JSON.stringify(payload,null,2)}/>}
+    </>}
   </>;
 }
 export default function Desk(){
@@ -189,6 +191,11 @@ export default function Desk(){
   }
   useEffect(()=>{run(async()=>"")},[]);
   const owner=state?.owner,tasks=state?.tasks||[];
+  const own=tasks.find(t=>t.mine&&t.id.startsWith("self-"));
+  const startOwn=()=>run(async()=>{
+    const task=await api("startOwn");
+    set(await api("list"));open(task);return false;
+  });
   const withdraw=t=>run(async()=>{
     if(!confirm(owner?"Delete this assignment and all its stored answers? This cannot be undone.":"Remove your stored answers and close this task? Contact the organiser about any copies already exported."))return false;
     await api(owner?"delete":"withdraw",{id:t.id,version:t.version});
@@ -205,14 +212,21 @@ export default function Desk(){
       {!state? <article><h2>{busy?"Opening your study…":"Study unavailable"}</h2>{!busy&&<button onClick={()=>location.reload()}>Try again</button>}</article>:
        owner&&active==="studio"?<Studio api={api} close={()=>run(async()=>"")}/>:
        active ? active==="new"?<article><button className="plain" onClick={()=>open(null)}>Cancel</button><Assign run={run}/></article>:
-        owner?<article><button className="plain" onClick={()=>open(null)}>All assignments</button>
+        owner&&!(active.id?.startsWith("self-")&&active.status!=="submitted")?<article><button className="plain" onClick={()=>open(null)}>All assignments</button>
         <div className="eyebrow">{active.study} · {active.code}</div><details><summary>Agreed study terms</summary><pre>{active.terms}</pre></details><Result task={active}/></article>:
         <Work task={active} run={run} leave={()=>{open(null);say("")}}/>:
         <>
         <div className="bar hero"><div><div className="eyebrow">{owner?"Organiser workspace":"Private workspace"}</div>
         <h1>{owner?"Study assignments":"Your study tasks"}</h1>
-        <p>{owner?"Assign contributions and blind reviews. Only submitted answers can be opened here.":"Open your assignment below. Save a draft whenever you need a break."}</p></div>
+        <p>{owner?"Create your own pack or assign contributions and blind reviews. Other people’s drafts stay private.":"Open your assignment below. Save a draft whenever you need a break."}</p></div>
         {owner&&<div className="bar"><button onClick={()=>{say("");open("studio")}}>Study workspace</button><button className="outline" onClick={()=>{say("");open("new")}}>+ Assign a task</button></div>}</div>
+        {owner&&(own||!tasks.some(t=>t.study==="FEAS-01"))&&<article>
+          <div className="eyebrow">FEAS-01 · P01 · Organiser contribution</div>
+          <h2>{own?.status==="submitted"?"Your dot pack is submitted":"Your first dot pack"}</h2>
+          <p>{own?.status==="submitted"?"Your answers are locked. Use this pack for feasibility only.":"Write 4–8 observations first. Add your explanation separately. Save a draft at any step. This pack stays separate from independent research."}</p>
+          {!own&&<p>Starting creates a private task on this account. Allow seven days for submission and delete records within 90 days.</p>}
+          <button onClick={startOwn}>{own?.status==="submitted"?"View my dot pack":own?"Resume my dot pack":"Start my dot pack"}</button>
+        </article>}
         {owner&&<div className="metrics">{[["Assigned",tasks.length],["In progress",tasks.filter(t=>t.status==="draft").length],["Submitted",tasks.filter(t=>t.status==="submitted").length]].map(([k,v])=><div key={k}>{k}<strong>{v}</strong></div>)}</div>}
         <article><div className="bar"><h2>{owner?"Participant register":"Assignments"}</h2><button className="plain" onClick={()=>run(async()=>"")}>Refresh</button></div>
         {!tasks.length&&<div className="empty"><h3>{owner?"Start with one private assignment":"No assignments yet"}</h3>

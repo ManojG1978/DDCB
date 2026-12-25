@@ -60,7 +60,7 @@ function view(r, owner) {
       const rows = JSON.parse(r.task).map((row,i)=>({...row,...draft[i]}));
       return {...base, result:{reviewer:code, rows}};
     }
-    const origin = draft.assistance === "none" && draft.unpublished ? "human":"assisted";
+    const origin = id.startsWith("self-")?"organiser":draft.assistance === "none" && draft.unpublished ? "human":"assisted";
     return {...base,result:{origin,families:[{...draft,author_code:code,consent:true}]}};
   }
   // Never expose the operator's matching tokens to the reviewer.
@@ -91,9 +91,19 @@ export async function handle(request, db, ownerEmail, user, env={}) {
     const conflict = "This task changed or is unavailable. Refresh before continuing.";
     if (body.action === "list") {
       const cols = "id,study,code,role,status,version,updated";
-      const rows = owner ? await db.prepare("SELECT "+cols+" FROM assignments ORDER BY updated DESC").all()
+      const rows = owner ? await query("SELECT "+cols+",participant=? AS mine FROM assignments ORDER BY updated DESC",email).all()
         : await query("SELECT "+cols+" FROM assignments WHERE participant=? ORDER BY updated DESC",email).all();
       return reply({owner,tasks:rows.results});
+    }
+    if(body.action==="startOwn"){
+      if(!owner)return reply({error:"Organiser access required."},403);
+      const date=days=>new Date(now+days*86400000).toISOString().slice(0,10);
+      const terms="Organiser contribution · FEAS-01 · Started "+date(0)+" UTC. Aim to submit by "+date(7)+". Delete the assignment and working copies by "+date(90)+" (manual).\n\nThis private feasibility exercise tests whether observations support unexpected, testable explanations. Write independently without AI. Use unpublished material you can share. Omit identifying or confidential details.\n\nThe service stores your sign-in email, task details and saved text. Administrators may access drafts. Intake reviewers may inspect your submission. Give solvers only screened observations. Obtain separate approval before external model use or publication. Use Delete in your register to remove the task and linked panel. Handle exported copies separately.";
+      await query("INSERT INTO assignments (id,study,participant,code,role,terms,task,status,version,updated) SELECT ?,'FEAS-01',?,'P01','contribute',?,'[]','invited',0,? WHERE NOT EXISTS(SELECT 1 FROM assignments WHERE study='FEAS-01') AND NOT EXISTS(SELECT 1 FROM rounds WHERE study='FEAS-01') ON CONFLICT DO NOTHING",
+        "self-"+crypto.randomUUID(),email,terms,now).run();
+      const own=await query("SELECT * FROM assignments WHERE study='FEAS-01' AND participant=? AND role='contribute' AND id LIKE 'self-%'",email).first();
+      need(own,"FEAS-01 is already in use. Check the register.");
+      return reply(view(own,own.status==="submitted"));
     }
     if (body.action === "assign" && owner) {
       const participant = clean(body.email,254).toLowerCase();
@@ -114,7 +124,8 @@ export async function handle(request, db, ownerEmail, user, env={}) {
     const row = owner ? await query("SELECT * FROM assignments WHERE id=?",id).first()
       : await query("SELECT * FROM assignments WHERE id=? AND participant=?",id,email).first();
     need(row, conflict);
-    if (body.action === "open") return reply(view(row,owner));
+    const self=owner && row.participant===email && row.role==="contribute" && row.id.startsWith("self-");
+    if (body.action === "open") return reply(view(row,owner&&(!self||row.status==="submitted")));
     need(row.version === body.version, conflict);
     let result;
     if(row.role==="contribute" && ((owner && body.action==="delete")||(!owner&&body.action==="withdraw"&&row.status!=="withdrawn"))){
@@ -133,7 +144,7 @@ export async function handle(request, db, ownerEmail, user, env={}) {
     } else if (!owner && body.action === "withdraw" && row.status !== "withdrawn") {
       result = await query("UPDATE assignments SET draft=NULL,task='[]',status='withdrawn',updated=?,version=version+1 WHERE id=? AND participant=? AND version=?",now,id,email,row.version).run();
     } else {
-      need(!owner && ["save","submit"].includes(body.action) && ["invited","draft"].includes(row.status),conflict);
+      need((!owner||self) && ["save","submit"].includes(body.action) && ["invited","draft"].includes(row.status),conflict);
       const final = body.action === "submit";
       need(body.consent === true,"Confirm the study terms before saving.");
       const draft = JSON.stringify(validate(row,body.value,final));

@@ -59,7 +59,7 @@ export async function cohortAction(db,b,read,check,code,str){
   const plans=async()=> (await db.prepare("SELECT id FROM cohorts ORDER BY id").all()).results.map(x=>x.id);
   if(b.op==="cohorts"){
     const candidates=(await db.prepare("SELECT study,revision,json_extract(payload,'$.source') AS source FROM rounds WHERE cohort IS NULL AND json_array_length(payload,'$.answers')=0 AND json_array_length(payload,'$.history')=0 AND json_extract(payload,'$.pending') IS NULL ORDER BY study").all()).results;
-    return {plans:await plans(),candidates:candidates.map(({study,revision,source})=>({study,revision,human:!!source}))};
+    return {plans:await plans(),candidates:candidates.map(({study,revision,source})=>({study,revision,organiser:!!source?.startsWith("self-"),human:!!source&&!source.startsWith("self-")}))};
   }
   const id=code(b.id);
   if(b.op==="freeze"){
@@ -74,7 +74,7 @@ export async function cohortAction(db,b,read,check,code,str){
       check(row&&row.revision===f.revision,"Family changed. Refresh the roster.");
       const r=JSON.parse(row.payload);
       check(!r.pending&&!r.history.length&&!r.answers.length&&r.phase==="collect","Start with untouched families.");
-      check(!b.human||r.source,"Human pilots require screened submissions.");
+      check(!b.human||(r.source&&!r.source.startsWith("self-")),"Independent pilots require screened outside submissions.");
       // Linked prompts shuffle and renumber the same observations at intake.
       const normal=r.prompt.toLowerCase().split(/\r?\n/)
         .map(line=>line.replace(/^\s*\d+\.\s+/,"").replace(/\s+/g," ").trim())

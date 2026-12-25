@@ -18,7 +18,7 @@ function Register({act,sources}){
     <p>Use the exact study code of the contributor assignment to exclude that account. Use one family per study and the same evidence for every model.</p>
     <label>Source<select value={source} onChange={e=>choose(e.target.value)}>
       <option value="">Manual or practice material</option>
-      {sources.map(x=><option key={x.id} value={x.id}>{x.study} · {x.code} · submitted observations</option>)}
+      {sources.map(x=><option key={x.id} value={x.id}>{x.study} · {x.code} · {x.organiser?"Organiser · feasibility only":"submitted observations"}</option>)}
     </select></label>
     <label>Study code<input key={source} name="study" required readOnly={!!entry} defaultValue={entry?.study} maxLength={40}/></label>
     {entry?<><h3>Reference prompt</h3>

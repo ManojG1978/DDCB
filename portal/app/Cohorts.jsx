@@ -25,10 +25,10 @@ function NewPlan({candidates,send}){
       <label>Cohort code<input name="id" required maxLength={40} placeholder="PILOT-01"/></label>
       <label>Study type<select value={human?"human":"practice"} onChange={e=>toggle(e.target.value==="human")}>
         <option value="human">Human pilot · linked contributions only</option>
-        <option value="practice">Practice · manual sources allowed</option>
+        <option value="practice">Practice / feasibility · organiser or manual sources allowed</option>
       </select></label>
       <fieldset key={String(human)}><legend>Choose 2–12 independent original families</legend>
-      {options.map(c=><label className="choice" key={c.study}><input type="checkbox" name="family" value={c.study}/>{c.study} · {c.human?"Linked":"Manual"}</label>)}
+      {options.map(c=><label className="choice" key={c.study}><input type="checkbox" name="family" value={c.study}/>{c.study} · {c.organiser?"Organiser":c.human?"Linked":"Manual"}</label>)}
       {options.length<2&&<p>Not enough eligible families. Go back to the family workspace and register untouched families.</p>}</fieldset>
       <label>System labels, one per line<textarea name="systems" required placeholder={"System A\nSystem B"}/></label>
       <div className="pair">

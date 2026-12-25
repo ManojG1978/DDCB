@@ -27,6 +27,16 @@ const origin="http://127.0.0.1:8916";
   const fill=(p,k,v)=>p.getByLabel(k).first().fill(v);
   const admin=await person("organiser");
   await see(admin,"Study assignments");
+  await click(admin,"Start my dot pack");
+  await see(admin,"What caught");
+  await fill(admin,"Observation 1","Private fictional observation");
+  await admin.getByRole("checkbox").check();
+  await click(admin,"Save draft");await see(admin,"Draft saved");await admin.reload();
+  await click(admin,"Resume my dot pack");
+  assert.equal(await admin.getByLabel("Observation 1").inputValue(),"Private fictional observation");
+  await click(admin,"All tasks");
+  await admin.locator(".item").filter({hasText:"FEAS-01 · P01"}).getByRole("button",{name:"Delete"}).click();
+  await see(admin,"Assignment deleted");
   for(const name of ["writer","judge"]){
     await click(admin,"+ Assign a task");
     await fill(admin,"Study code",study);

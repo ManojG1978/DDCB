@@ -4,6 +4,14 @@ Organising a study? Start with the [human pilot kit](human-pilot.md). Withdrawin
 
 [Open the private portal](https://ddcb-pilot.mg42.chatgpt.site). The same address works for everyone. You need an invitation and the exact ChatGPT account the organiser assigned. No file exchange, installation or GitHub account is required for participants.
 
+## I am the organiser and want to contribute
+
+Sign in to the portal with the organiser account. Choose **Start my dot pack**. This creates one private FEAS-01 · P01 task without an invitation or a second account. Starting fixes the seven-day submission target and 90-day deletion date in UTC. Record a reminder to delete the task and controlled copies manually. Saving and resuming never resets these dates.
+
+Write 4–8 observations and save before leaving. Choose **Resume my dot pack** to return. Add your private explanation, rival and distinguishing test, then check provenance. Submission locks the text. **View my dot pack** opens the result. Use **Delete** in the register to remove the assignment and linked automatic panels. Do not delete to make a revision.
+
+For the second author assign FEAS-02 · P02 normally. Never share your login. Ask another person to screen your pack and use separate people for blinded review, coding and verification. Only eligible unpublished, unassisted sources appear in the study selector. Use **Practice / feasibility** to compare these two packs. The organiser pack is excluded from independent human cohorts and private independent intake exports. Self-assignment never permits a review task or access to another author's draft.
+
 ## I received an invitation
 
 1. Accept the site invitation and sign in with the invited account. A link by itself does not grant access.

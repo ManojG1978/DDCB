@@ -34,6 +34,41 @@ const invite={email:"a@example.invalid",study:"one",terms:"Consent text",code:"P
 const draft={dots:["a","b","c","d"],key:2,domain:"d",source_record:"ref",idea:"idea",rival:"rival",
   test:"test",extra:"extra",flip:"flip",assistance:"none",unpublished:true};
 
+test("organiser authors only their own feasibility pack and cannot provide an independent entry",async()=>{
+  const api=setup();
+  assert.equal((await api("a","startOwn"))[0],403);
+  const [status,t]=await api("owner","startOwn",{email:"a@example.invalid",role:"review"});
+  assert.equal(status,200);
+  assert.equal(t.role,"contribute");
+  assert.equal(t.study,"FEAS-01");
+  assert.equal((await api("owner","startOwn"))[1].id,t.id);
+  const request={id:t.id,version:0,value:draft,consent:true};
+  assert.equal((await api("a","open",request))[0],400);
+  assert.equal((await api("a","save",request))[0],400);
+  assert.equal((await api("owner","save",request))[0],200);
+  assert.deepEqual((await api("owner","startOwn"))[1].draft,draft);
+  assert.equal((await api("owner","submit",request))[0],400);
+  assert.equal((await api("owner","submit",{...request,version:1}))[0],200);
+  assert.equal((await api("owner","startOwn"))[1].result.origin,"organiser");
+  assert.equal((await api("owner","save",{...request,version:2}))[0],400);
+  const cmd=(op,opts={})=>api("owner","organiser",{op,...opts});
+  const {prompt,organiser}=(await cmd("sources"))[1].sources[0];
+  assert.equal(organiser,true);
+  const opts={approved:true,screened:true,prompt,terms:"test",counts:[["CODE",5]]};
+  assert.equal((await cmd("create",{...opts,study:t.study,source:t.id}))[0],200);
+  assert.equal((await cmd("create",{...opts,study:"OTHER",prompt:"another"}))[0],200);
+  const families=(await cmd("cohorts"))[1].candidates;
+  assert.equal(families.find(f=>f.study===t.study).human,false);
+  const plan={id:"TEST",systems:["X","Y"],families,n:3,repeats:1,approved:true,protocol:"test"};
+  assert.equal((await cmd("freeze",{...plan,human:true}))[0],400);
+  assert.equal((await cmd("freeze",{...plan,human:false}))[0],200);
+  await api("owner","assign",invite);
+  const other=(await api("a","list"))[1].tasks[0];
+  assert.equal((await api("owner","submit",{...request,id:other.id}))[0],400);
+  assert.equal((await api("owner","delete",{id:t.id,version:2}))[0],200);
+  assert.equal((await cmd("read",{study:t.study}))[0],400);
+});
+
 test("two linked families, masked panels, guarded trial slots, withdrawal and matched outcomes",async()=>{
   const api=setup();
   const cmd=async(op,data={})=>api("owner","organiser",{op,...data});
