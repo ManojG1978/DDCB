@@ -17,5 +17,11 @@ export const assignments = sqliteTable("assignments", {
 export const rounds = sqliteTable("rounds", {
   study: text().primaryKey(),
   revision: integer().notNull(),
-  payload: text().notNull()
+  payload: text().notNull(),
+  cohort: text()
+});
+
+export const cohorts = sqliteTable("cohorts", {
+  id: text().primaryKey(),
+  plan: text().notNull()
 });

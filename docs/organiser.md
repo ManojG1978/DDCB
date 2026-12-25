@@ -6,12 +6,14 @@
 
 The pilot uses **one original family per study code** and up to 12 labelled responses. Each response is one system and trial. Use the contributor's exact study code so the server excludes existing participants. Use a new code for unrelated practice exercises.
 
-1. Check consent and prior exposure, and have another person confirm the intake. Copy observations only from the contribution. A study is a separate record. Keep a private link between intake code and study for withdrawals.
-2. Assemble the exact screened solver prompt, including the one-answer limit of 180 words. Remove private notes, identifying details and any titles that hint at the explanation. Do not include the human codebook.
+1. Check consent and prior exposure, and have another person confirm the intake. Choose the submitted **Source** for a human pilot. Manual sources are suitable for practice. Keep a private linkage register for withdrawals.
+2. Check the **Reference prompt** for identifying details, missing facts and clues. The shuffled order stays fixed. Use this exact text with the [independent human respondents](human-pilot.md) before registration. Do not include the human codebook.
 3. Enter the frozen counts from independent solvers, one code and positive integer per line. Codes are uppercased. Use consistent mechanism definitions. Keep the original codebook privately.
 4. Enter reviewer terms with contact and retention instructions. Freeze the family. Check the stored prompt before collecting responses. Correction requires a new registration. Never silently edit a live study.
 
 ## 2. Collect locked responses
+
+For multiple families, [freeze the comparison](cohorts.md) before entering any answers or attempting a run. Select the assigned system and trial in each family. The cohort report recomputes paired results as reviews and verification arrive.
 
 Use **Enter a locked response** for an existing answer. Give every answer a distinct private model and trial label. Preserve the exact first response. Disclose missing, overlong or failed answers separately. Do not select a more flattering retry.
 
@@ -41,7 +43,7 @@ The table shows A, B and C for each system and trial. The detail view reports ma
 
 ## 6. Close out
 
-A reviewer withdrawal removes their ratings and changes coverage. A contribution withdrawal does **not** automatically recall previously copied prompts, external provider requests or reviewer sheets. Follow your private linkage register to suspend affected work and remove derived records. **Delete family and panel** removes the live family, decisions and associated automatic panels including previous panels. It leaves original contributions, manual assignments, site access, provider records and external copies separate. Reconcile those separately. No automatic retention timer runs.
+A reviewer withdrawal removes their ratings and changes coverage. Withdrawing a linked contribution removes its live family and automatic panels including prior panels. The cohort keeps a removed slot. **Delete family and panel** also removes the family and automatic panels but leaves the original contribution. Reconcile manual assignments, site access, copied prompts, provider records and exports separately. No automatic retention timer runs.
 
 ## Practice arithmetic without provider calls
 
