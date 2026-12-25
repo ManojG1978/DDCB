@@ -1,5 +1,7 @@
 # Operator handbook
 
+For one family, the [hosted organiser workflow](organiser.md) can handle allocation through scoring without files. This handbook covers the alternative offline tools and multi-family analysis.
+
 For [hosted studies](hosted.md), the organiser manages intake and review sheets centrally. Participants need only a sign-in and a task. Keep the private roster, adjudication and scoring workspace separate.
 
 The [browser study desk](browser.md) supports encrypted submissions, private intake export, assigned review sheets and viewing results. To create a dashboard file, append `--out ../study/results.json` to a research.py command. Each output must have a fresh filename.

@@ -1,3 +1,4 @@
+import {operate, StudyError} from "./operations.mjs";
 // Only the trusted server adapter supplies the authenticated identity.
 class Invalid extends Error {}
 function need(condition, message = "Check the information and try again.") {
@@ -66,7 +67,7 @@ function view(r, owner) {
   return {...base, rows:JSON.parse(r.task).map(({prompt,answer})=>({prompt,answer})),
           draft:r.draft?JSON.parse(r.draft):null};
 }
-export async function handle(request, db, ownerEmail, user) {
+export async function handle(request, db, ownerEmail, user, env={}) {
   const reply = (data,status=200) => Response.json(data,{status,headers:{
     "Cache-Control":"private, no-store","X-Content-Type-Options":"nosniff"
   }});
@@ -82,6 +83,10 @@ export async function handle(request, db, ownerEmail, user) {
     const raw = await request.text();
     need(raw.length <= 500000,"This assignment is too large. Use a smaller panel.");
     const body = JSON.parse(raw);
+    if (body.action === "organiser") {
+      if (!owner) return reply({error:"Organiser access required."},403);
+      return reply(await operate(db,body,env,email));
+    }
     const now = Date.now();
     const conflict = "This task changed or is unavailable. Refresh before continuing.";
     if (body.action === "list") {
@@ -125,6 +130,6 @@ export async function handle(request, db, ownerEmail, user) {
     need(result.meta.changes === 1, conflict);
     return reply({ok:true});
   } catch(e) {
-    return reply({error:e instanceof Invalid?e.message:"Could not complete this request. Check the form and try again."},400);
+    return reply({error:e instanceof Invalid || e instanceof StudyError?e.message:"Could not complete this request. Check the form and try again."},400);
   }
 }

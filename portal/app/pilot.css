@@ -49,5 +49,9 @@ summary{cursor:pointer}
 small{margin:8px}
 .actions{justify-content:flex-end;margin-top:26px}
 progress{width:100%;accent-color:#096553}
+table{border-collapse:collapse;width:100%}
+td,th{padding:12px;text-align:left;border-bottom:1px solid #c2d5cd;white-space:nowrap}
+summary{color:#146451;font-weight:600;margin-block:12px}
+section{border-top:1px solid #c2d5cd;padding-top:12px}
 :focus-visible{outline:3px solid #c47918;outline-offset:3px}
 @media(max-width:690px){.columns,.pair{display:block}.metrics{gap:8px;font-size:14px;padding:12px}.metrics div+div{padding-left:8px}.brand span{display:none}.bar{gap:10px}main{padding-block:18px}}

@@ -31,6 +31,8 @@ Each response has three ratings from 0 to 2. Read the anchors on the page, choos
 
 ## I am organising a pilot
 
+For the end-to-end hosted path, use [Study workspace](organiser.md). It prepares balanced panels, masks responses, tracks disagreement and computes scores. The manual procedure below remains available for externally prepared panels.
+
 The site starts owner-only. Keep sharing restricted to invited viewers. Site access lets a person reach the portal. A separate assignment determines which work they can see.
 
 1. Decide the purpose, access rules, retention date, withdrawal policy, verification process and private contact route. Use the same terms and study code throughout a panel. Keep the participant-code register outside the repository.
@@ -48,7 +50,7 @@ For research intake, assign a family ID and enter the independent intake reviewe
 
 Prepare the panel with panel.py. For each reviewer paste that person's blank, randomly ordered JSON sheet into **Blank panel sheet**. The operator can do this centrally. The reviewer does not download or return a sheet. Confirm there are no names, model labels, scores, inventory hints or metadata inside the text. One task per participant per study holds up to 60 responses within the payload limit.
 
-After submission, **Copy completed sheet** and save its JSON in the corresponding private panel slot. Preserve the original token mapping. Use panel.py join and research.py for adjudicated scoring and the [offline dashboard](browser.md) for results. Single-response practice tasks have new tokens and cannot replace prepared panel sheets. Keep mechanism coding and verification independent. The portal does not run models, judge participants or reveal scores.
+For a manually prepared panel, use **Copy completed sheet** after submission and save its JSON in the corresponding private panel slot. Preserve the original token mapping. Use panel.py join and research.py for adjudicated scoring and the [offline dashboard](browser.md) for results. Single-response practice tasks have new tokens and cannot replace prepared panel sheets. Keep mechanism coding and verification independent. The hosted study workspace has a separate organiser-only scoring path with optional provider calls.
 
 ## Privacy boundaries
 

@@ -75,6 +75,44 @@ const origin="http://127.0.0.1:8916";
     await task.getByRole("button",{name:"Delete"}).click();
     await see(admin,"Assignment deleted");
   }
+  await click(admin,"Study workspace");
+  await fill(admin,"Study code",study);
+  await fill(admin,"Screened solver","Explain these fictional dots.");
+  await fill(admin,"Reference mechanism","PRACTICE 5\nOTHER 15");
+  await fill(admin,"Reviewer terms","Fictional terms");
+  await admin.getByRole("checkbox").check();
+  await click(admin,"Freeze family");
+  await see(admin,"Paid runs are off");
+  await fill(admin,"Private system","System A");
+  await fill(admin,"Original answer","System A reports a selection effect.");
+  await click(admin,"Add response");
+  const names=["one","two","three"].map(x=>x+study);
+  await fill(admin,"Reviewer codes",names.map((n,i)=>"R"+i+" "+n+"@example.invalid").join("\n"));
+  await admin.getByRole("checkbox").check();
+  await click(admin,"Allocate panel");
+  await see(admin,"Review progress");
+  for(const n of names){
+    const p=await person(n);
+    await click(p,"Start");
+    await see(p,"[source] reports a selection effect.");
+    await p.getByRole("checkbox").check();
+    for(const k of ["support","alternatives","integration"])await p.locator('input[name="'+k+'"]').last().check();
+    await fill(p,"Why did","Fictional support");
+    await click(p,"Submit");await see(p,"Received.");
+  }
+  await click(admin,"Refresh");
+  await fill(admin,"Mechanism code","PRACTICE");
+  await fill(admin,"Coding decision","Independent match");
+  await fill(admin,"Verification criterion","Threshold cleared");
+  await click(admin,"Lock coding");
+  await fill(admin,"Independent verifier","V");
+  await admin.locator("form select").selectOption("supported");
+  await fill(admin,"Evidence reference","Training record");
+  await click(admin,"Record verification");
+  await see(admin,"Outcome · supported");
+  await see(admin,"87.50");
+  await click(admin,"Delete family and panel");
+  await see(admin,"Freeze family");
   assert.deepEqual(errors,[]);
   console.log("Portal rehearsal passed");
  }finally{await browser.close()}

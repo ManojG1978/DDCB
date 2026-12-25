@@ -1,5 +1,15 @@
 # Hosted application source
 
+See [Study workspace](../docs/organiser.md) for operational limits. Overlay operations.mjs and app/Studio.jsx alongside the original files and apply all numbered migrations in order. The study API uses the same owner gate. Database batches reserve new assignments atomically. The request revision guard prevents duplicate concurrent attempts. Do not delete an assignment in order to reuse its account.
+
+### Provider controls
+
+No runtime provider is enabled by default. The local ignored .env.local is outside the Sites repository and is never propagated. Only after separate approval, configure a server secret named OPENAI_API_KEY or ANTHROPIC_API_KEY through the host and set DDCB_ENABLE_PAID to the exact string yes for an authorised deployment. Require independent consent for external processing and enforce provider spending limits. Remove the switch and redeploy to disable. The UI also asks for confirmation for each request. Do not put keys in browser fields, source files, GitHub Actions or logs.
+
+The adapters target [OpenAI Responses](https://developers.openai.com/api/reference/resources/responses) with store disabled and [Anthropic Messages](https://platform.claude.com/docs/en/api/messages/create). A request does not include the reference inventory, private notes or reviews. Inspect the supplied prompt itself before authorising. The store setting does not guarantee zero retention. No live provider compatibility or spend has been tested.
+
+Run `node --test portal/access.test.mjs portal/parity.test.mjs` from the DDCB root with Node 24 and Python. These tests include simulated providers and Python score parity. The loopback Chrome rehearsal also exercises allocation and a completed fictional study.
+
 This directory contains the DDCB application layer for a Sites Vinext project with a Cloudflare Worker and D1. The platform starter, project registration, project ID, hosting credentials and live database are intentionally separate. GitHub pushes do not automatically deploy to the private pilot. See [operator guide](../docs/hosted.md).
 
 ## Maintenance
