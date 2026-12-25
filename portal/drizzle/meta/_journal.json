@@ -15,6 +15,13 @@
       "when": 1798165713453,
       "tag": "0001_confused_lorna_dane",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1798166436641,
+      "tag": "0002_flawless_puppet_master",
+      "breakpoints": true
     }
   ]
 }

@@ -1,3 +1,4 @@
+import {cohortAction,labelsFor} from "./cohorts.mjs";
 // One frozen family per study. The API adapter authenticates the organiser.
 export class StudyError extends Error {}
 function check(ok,message="Check the study fields before continuing.") {
@@ -104,23 +105,55 @@ function inventory(values){
   check(new Set(entries.map(([k])=>k)).size===entries.length,"Duplicate mechanism code.");
   return Object.fromEntries(entries);
 }
+function referencePrompt(id,dots){
+  // The random assignment UUID fixes one presentation order for all solvers.
+  let seed=parseInt(id.slice(0,8),16)>>>0;
+  const ordered=[...dots];
+  for(let i=ordered.length-1;i>0;i--){
+    seed=(Math.imul(1664525,seed)+1013904223)>>>0;
+    const j=Math.floor(seed/4294967296*(i+1));
+    [ordered[i],ordered[j]]=[ordered[j],ordered[i]];
+  }
+  return mask("Use only the observations below. Give one grounded connection or explain why evidence is insufficient. Cite observations, state assumptions, give a rival and a distinguishing test. Limit your answer to 180 words.\n"+
+    ordered.map((dot,i)=>(i+1)+". "+dot).join("\n"));
+}
 export async function operate(db,b,env,owner){
   const sql=(q,...args)=>db.prepare(q).bind(...args);
   const providers=available(env);
+  if(["cohorts","freeze","report","retire"].includes(b.op)){
+    return cohortAction(db,b,study=>operate(db,{op:"read",study},env,owner),check,code,str);
+  }
+  if(b.op==="sources"){
+    const sources=(await db.prepare("SELECT id,study,code,draft FROM assignments WHERE status='submitted' AND role='contribute' AND study NOT IN (SELECT study FROM rounds)").all()).results;
+    return {sources:sources.filter(x=>{
+      const d=JSON.parse(x.draft);
+      return d.assistance==="none"&&d.unpublished;
+    }).map(({id,study,code,draft})=>({id,study,code,prompt:referencePrompt(id,JSON.parse(draft).dots)}))};
+  }
   if(b.op==="list")return {providers,studies:(await db.prepare("SELECT study FROM rounds ORDER BY study").all()).results.map(s=>s.study)};
   const study=code(b.study);
   const now=Date.now();
   if(b.op==="create"){
     check(b.approved===true,"Confirm permission to use this screened prompt.");
-    const r={prompt:mask(str(b.prompt,5000)),inventory:inventory(b.counts),answers:[],phase:"collect",
+    const r={prompt:b.source?null:mask(str(b.prompt,5000)),inventory:inventory(b.counts),answers:[],phase:"collect",
       created:now,history:[],assignments:[],terms:str(b.terms,4000)};
-    const res=await sql("INSERT INTO rounds(study,revision,payload) VALUES(?,0,?) ON CONFLICT DO NOTHING",study,JSON.stringify(r)).run();
+    if(b.source){
+      const source=await sql("SELECT draft FROM assignments WHERE id=? AND study=? AND role='contribute' AND status='submitted'",b.source,study).first();
+      check(source,"Original submission unavailable.");
+      const d=JSON.parse(source.draft);
+      check(d.assistance==="none"&&d.unpublished&&b.screened===true,"Check source eligibility first.");
+      r.source=b.source;
+      r.prompt=referencePrompt(b.source,d.dots);
+      check(b.prompt===r.prompt,"Check the current reference prompt before registering.");
+    }
+    const res=await sql("INSERT INTO rounds(study,revision,payload) SELECT ?,0,? WHERE ? IS NULL OR EXISTS(SELECT 1 FROM assignments WHERE id=? AND status='submitted') ON CONFLICT DO NOTHING",study,JSON.stringify(r),r.source||null,r.source||null).run();
     check(res.meta.changes===1,"This study already has a registered family.");
     return {study};
   }
   const row=await sql("SELECT * FROM rounds WHERE study=?",study).first();
   check(row,"Choose a registered family.");
   const r=JSON.parse(row.payload);
+  const plan=row.cohort?JSON.parse((await sql("SELECT plan FROM cohorts WHERE id=?",row.cohort).first()).plan):null;
   const tasks=(await sql("SELECT * FROM assignments WHERE study=?",study).all()).results;
   const panel=tasks.filter(t=>r.assignments.includes(t.id));
   function ratingsFor(a){
@@ -142,6 +175,7 @@ export async function operate(db,b,env,owner){
       return {...a,ratings,score:score(ratings,r.n||3,r.inventory,a.coding)};
     });
     return {...r,study,answers,revision:row.revision,providers,needsPanel,
+      cohort:row.cohort,expected:plan?labelsFor(plan):null,panelSize:plan?.n,
       panel:panel.map(t=>({code:t.code,status:t.status,size:JSON.parse(t.task).length}))};
   }
   const stale="The study changed. Refresh before trying again.";
@@ -165,6 +199,7 @@ export async function operate(db,b,env,owner){
   }else if(b.op==="add"||b.op==="run"){
     check(r.phase==="collect"&&!r.pending&&r.answers.length<12,"Collection closed, full or busy.");
     const label=str(b.label,100);
+    if(plan)check(labelsFor(plan).includes(label),"Choose a registered system and repeat.");
     check(!r.answers.some(a=>a.label.toLowerCase()===label.toLowerCase()),"Use a unique system and trial label.");
     if(b.op==="add"){
       r.answers.push(answer(label,str(b.answer,6000),{source:"manual",time:now}));
@@ -185,6 +220,11 @@ export async function operate(db,b,env,owner){
     }
   }else if(b.op==="allocate"||b.op==="repeat"){
     const repeat=b.op==="repeat";
+    if(plan){
+      check(r.answers.length===labelsFor(plan).length&&b.n===plan.n,"Finish all registered responses and use the registered panel size.");
+      const authors=(await sql("SELECT participant FROM assignments WHERE role='contribute' AND study IN (SELECT study FROM rounds WHERE cohort=?)",row.cohort).all()).results;
+      check(!b.reviewers.some(p=>authors.some(a=>a.participant===p.email.trim().toLowerCase())),"A reviewer contributed to this cohort. Use an independent panel.");
+    }
     if(repeat){
       check(needsPanel && (r.archives||[]).length<3 && b.n===r.n,"Fresh review requires a completed disputed or incomplete panel.");
       r.archives=[...(r.archives||[]),{ids:r.assignments,time:now,reason:str(b.reason),
@@ -201,10 +241,11 @@ export async function operate(db,b,env,owner){
       return {email,code:name};
     });
     const labels=r.answers.flatMap(a=>[a.label,a.metadata.model].filter(Boolean));
+    if(plan)labels.push(...plan.systems.filter(name=>name.length>=4));
     const ready=r.answers.map(a=>({token:a.token,prompt:r.prompt,
       answer:repeat?a.masked:mask(str(b.masked[a.token],6000),labels)}));
-    const plan=allocate(ready,people,b.n);
-    const inserts=plan.map(p=>{
+    const allocations=allocate(ready,people,b.n);
+    const inserts=allocations.map(p=>{
       const id=crypto.randomUUID();r.assignments.push(id);
       return sql("INSERT INTO assignments (id,study,participant,code,role,terms,task,status,version,updated) SELECT ?,?,?,?,'review',?,?,'invited',0,? WHERE EXISTS (SELECT 1 FROM rounds WHERE study=? AND revision=?)",
         id,study,p.email,p.code,r.terms,JSON.stringify(p.rows),now,study,row.revision);

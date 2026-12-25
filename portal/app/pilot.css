@@ -50,6 +50,17 @@ small{margin:8px}
 .actions{justify-content:flex-end;margin-top:26px}
 progress{width:100%;accent-color:#096553}
 table{border-collapse:collapse;width:100%}
+.scroll{overflow:auto;max-width:100%}
+.desk article{overflow-wrap:anywhere}
+@media print{
+  .hidePrint,header,footer,button,details{display:none!important}
+  body{background:white;font-size:12px}
+  .wrap{width:100%}
+  .scroll{overflow:visible}
+  .desk article{padding:4px;border:0}
+  .desk th,.desk td{white-space:normal;padding:4px;font-size:11px}
+  tr,section{break-inside:avoid}
+}
 td,th{padding:12px;text-align:left;border-bottom:1px solid #c2d5cd;white-space:nowrap}
 summary{color:#146451;font-weight:600;margin-block:12px}
 section{border-top:1px solid #c2d5cd;padding-top:12px}

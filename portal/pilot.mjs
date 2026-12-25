@@ -100,6 +100,8 @@ export async function handle(request, db, ownerEmail, user, env={}) {
       need(participant !== email && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(participant),"Use a different participant’s sign-in email.");
       const role = body.role;
       need(["review","contribute"].includes(role));
+      need(!await query("SELECT 1 FROM rounds WHERE study=? AND cohort IS NOT NULL",identifier(body.study)).first(),
+        "This family is frozen. Use its cohort workflow.");
       const task = JSON.stringify(role === "review"?reviewTask(body.rows):[]);
       need(new TextEncoder().encode(task).length < 750000);
       const result = await query("INSERT INTO assignments (id,study,participant,code,role,terms,task,status,version,updated) VALUES(?,?,?,?,?,?,?,'invited',0,?) ON CONFLICT DO NOTHING",
@@ -115,7 +117,18 @@ export async function handle(request, db, ownerEmail, user, env={}) {
     if (body.action === "open") return reply(view(row,owner));
     need(row.version === body.version, conflict);
     let result;
-    if (owner && body.action === "delete") {
+    if(row.role==="contribute" && ((owner && body.action==="delete")||(!owner&&body.action==="withdraw"&&row.status!=="withdrawn"))){
+      // Linked submissions and derived automatic panels leave the active database together.
+      const remove=owner?query("DELETE FROM assignments WHERE id=? AND version=?",id,row.version):
+        query("UPDATE assignments SET draft=NULL,status='withdrawn',version=version+1,updated=? WHERE id=? AND version=?",now,id,row.version);
+      const guard="study=? AND json_extract(payload,'$.source')=? AND EXISTS(SELECT 1 FROM assignments WHERE id=? AND version=?)";
+      const values=[row.study,id,id,row.version];
+      const batch=await db.batch([
+        query("DELETE FROM assignments WHERE id IN (SELECT j.value FROM rounds,json_each(payload,'$.assignments') j WHERE "+guard+
+          " UNION ALL SELECT k.value FROM rounds,json_each(payload,'$.archives') a,json_each(a.value,'$.ids') k WHERE "+guard+")",...values,...values),
+        query("DELETE FROM rounds WHERE "+guard,...values),remove]);
+      result=batch.at(-1);
+    } else if (owner && body.action === "delete") {
       result = await query("DELETE FROM assignments WHERE id=? AND version=?",id,row.version).run();
     } else if (!owner && body.action === "withdraw" && row.status !== "withdrawn") {
       result = await query("UPDATE assignments SET draft=NULL,task='[]',status='withdrawn',updated=?,version=version+1 WHERE id=? AND participant=? AND version=?",now,id,email,row.version).run();

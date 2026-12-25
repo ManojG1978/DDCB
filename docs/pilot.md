@@ -1,5 +1,7 @@
 # Running a blinded pilot
 
+For the hosted route use the [human pilot kit](human-pilot.md) and [multi-family comparison guide](cohorts.md). Collect independent human reference responses privately before freezing the hosted roster.
+
 Use the [operator handbook](fieldwork.md) to prepare worksheets, rejoin reviews and compare paired trials. The [offline validation report](validation.md) covers the practice data only.
 
 The numbers below are proposed logistics for a feasibility study. They are not a power calculation. No participants have been recruited.

@@ -1,5 +1,7 @@
 # Using the hosted DDCB pilot
 
+Organising a study? Start with the [human pilot kit](human-pilot.md). Withdrawing a linked contribution also removes the linked family and its automatic review tasks. Contact the organiser about exported copies, separate manual tasks and provider records.
+
 [Open the private portal](https://ddcb-pilot.mg42.chatgpt.site). The same address works for everyone. You need an invitation and the exact ChatGPT account the organiser assigned. No file exchange, installation or GitHub account is required for participants.
 
 ## I received an invitation

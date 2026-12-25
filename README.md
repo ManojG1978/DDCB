@@ -4,7 +4,7 @@ Can a model find a useful connection that the person who wrote the question miss
 
 ### Invited to the hosted pilot?
 
-Organisers can open **Study workspace** to freeze a family, collect responses, check masking, allocate independent panels and record verification. [Run a study](docs/organiser.md). Paid execution is disabled by default. The hosted table compares answers within a family.
+Organisers can use the [human pilot kit](docs/human-pilot.md) for recruitment, permissions, workload and independent reference answers. In **Study workspace**, [register each family](docs/organiser.md) and open **Cohorts and comparisons** before collecting model responses. [Compare systems](docs/cohorts.md) across 2–12 families with repeated trials, masked panels, paired differences and uncertainty checks. Paid execution is disabled by default.
 
 **[Open your private study tasks](https://ddcb-pilot.mg42.chatgpt.site)** · [Participant and organiser guide](docs/hosted.md)
 

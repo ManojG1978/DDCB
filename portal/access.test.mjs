@@ -3,12 +3,14 @@ import assert from "node:assert/strict";
 import {DatabaseSync} from "node:sqlite";
 import {readFileSync} from "node:fs";
 import {handle} from "./pilot.mjs";
+import {compare} from "./cohorts.mjs";
 import {allocate,mask,score,execute} from "./operations.mjs";
 
 function setup(){
   const sqlite=new DatabaseSync(":memory:");
   sqlite.exec(readFileSync(new URL("./drizzle/0000_organic_catseye.sql",import.meta.url),"utf8"));
   sqlite.exec(readFileSync(new URL("./drizzle/0001_confused_lorna_dane.sql",import.meta.url),"utf8"));
+  sqlite.exec(readFileSync(new URL("./drizzle/0002_flawless_puppet_master.sql",import.meta.url),"utf8"));
   const db={batch(commands){
     sqlite.exec("BEGIN");
     try{const values=commands.map(c=>c.run());sqlite.exec("COMMIT");return values}
@@ -31,6 +33,78 @@ function setup(){
 const invite={email:"a@example.invalid",study:"one",terms:"Consent text",code:"P01",role:"contribute"};
 const draft={dots:["a","b","c","d"],key:2,domain:"d",source_record:"ref",idea:"idea",rival:"rival",
   test:"test",extra:"extra",flip:"flip",assistance:"none",unpublished:true};
+
+test("two linked families, masked panels, guarded trial slots, withdrawal and matched outcomes",async()=>{
+  const api=setup();
+  const cmd=async(op,data={})=>api("owner","organiser",{op,...data});
+  const ok=async(op,data)=>{const [status,r]=await cmd(op,data);assert.equal(status,200,r.error);return r};
+  const studies=["F1","F2"],sources=[];
+  for(const study of studies){
+    await api("owner","assign",{...invite,study,email:study.toLowerCase()+"@example.invalid"});
+    const t=(await api(study.toLowerCase(),"list"))[1].tasks[0];
+    sources.push(t.id);
+    await api(study.toLowerCase(),"submit",{id:t.id,version:0,value:{...draft,dots:draft.dots.map(d=>study+d),idea:"SECRET"},consent:true});
+    const preview=async()=>(await ok("sources")).sources.find(x=>x.id===t.id).prompt;
+    const prompt=await preview();
+    assert.equal(await preview(),prompt);
+    assert.equal((await cmd("create",{study,approved:true,screened:true,source:t.id,prompt:"altered",terms:"terms",counts:[["COMMON",8]]}))[0],400);
+    await ok("create",{study,approved:true,screened:true,source:t.id,prompt,terms:"terms",
+      counts:[["COMMON",8],["OTHER",2]]});
+    const family=await ok("read",{study});
+    assert.equal(family.prompt,prompt);
+    assert(!family.prompt.includes("SECRET"));
+  }
+  const families=(await ok("cohorts")).candidates;
+  const plan={id:"C",systems:["X","Y"],families,n:3,human:true,repeats:1,approved:true,protocol:"blind"};
+  assert.equal((await cmd("freeze",{...plan,systems:["X","x"]}))[0],400);
+  await ok("freeze",plan);
+  assert.equal((await cmd("freeze",{...plan,id:"D"}))[0],400);
+  assert.equal((await api("f1","organiser",{op:"report",id:"C"}))[0],403);
+  const report=()=>ok("report",{id:"C"});
+  assert.equal((await report()).systems[0].A,null);
+  for(const study of studies){
+    const add={study,revision:1,answer:"One genuine hypothesis"};
+    assert.equal((await cmd("add",{...add,label:"wrong"}))[0],400);
+    await ok("add",{...add,label:"X / 1"});
+    await ok("add",{...add,revision:2,label:"Y / 1"});
+    const r=await ok("read",{study});
+    const people=["x","y","z"].map(code=>({code,email:code+"@example.invalid"}));
+    const opts={study,n:3,revision:3,approved:true,reviewers:people,masked:Object.fromEntries(r.answers.map(a=>[a.token,a.masked]))};
+    assert.equal((await cmd("allocate",{...opts,reviewers:[...people,{code:"Other",email:"f2@example.invalid"}]}))[0],400);
+    await ok("allocate",opts);
+    for(const person of people){
+      const t=(await api(person.code,"list"))[1].tasks.find(t=>t.study===study);
+      const rating={support:2,alternatives:2,integration:2,reason:"clear"};
+      assert.equal((await api(person.code,"submit",{id:t.id,version:0,value:[rating,rating],consent:true}))[0],200);
+    }
+    for(const [i,a] of r.answers.entries()){
+      await ok("code",{study,revision:4+i*2,token:a.token,cluster:i?"COMMON":"OTHER",note:"adjudicated",criterion:"change"});
+      await ok("verify",{study,revision:5+i*2,token:a.token,verifier:"V",status:"supported",evidence:"evidence"});
+    }
+  }
+  const finished=await report();
+  assert.deepEqual(finished.pairs[0].index.bootstrap95,[30,30]);
+  assert(!JSON.stringify(finished).includes("genuine hypothesis"));
+  assert.equal((await api("f1","withdraw",{id:sources[0],version:1}))[0],200);
+  const blocked=await report();
+  assert.equal(blocked.rows[0].phase,"removed");
+  assert.equal(blocked.systems[0].A,null);
+  assert.equal(blocked.pairs[0].index,null);
+  assert.equal((await api("x","list"))[1].tasks.length,1);
+});
+
+test("average repeats before resampling independent families and hold open outcomes",()=>{
+  const rows=[[80,60,40,20],[20,20,60,60]].map(values=>({scores:values.map((v,i)=>({
+    label:["X / 1","X / 2","Y / 1","Y / 2"][i],target:3,count:3,split:[],A:v,B:v,C:null,index:null,
+    profiles:[[v,v+10],[v,v+10],[v,v+10]]
+  }))}));
+  const r=compare({repeats:2,systems:["X","Y"]},rows);
+  assert.equal(r.systems[0].A,45);
+  assert.deepEqual(r.systems[0].bounds[0],[45,55]);
+  assert.equal(r.pairs[0].index,null);
+  assert.deepEqual(r.pairs[0].A.byFamily,[40,-40]);
+  assert.deepEqual(r.pairs[0].A.leaveOneOut,[-40,40]);
+});
 
 test("identity, assignment and one-role constraint",async()=>{
   const api=setup();

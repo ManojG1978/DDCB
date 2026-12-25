@@ -1,5 +1,7 @@
 # Hosted application source
 
+Include cohorts.mjs and app/Cohorts.jsx for [multi-family comparisons](../docs/cohorts.md). Migration 0002 adds a plans table named cohorts and a nullable link on rounds. Existing families remain standalone. Test upgrades on isolated data. Run node --test portal/access.test.mjs portal/parity.test.mjs from the repository root.
+
 See [Study workspace](../docs/organiser.md) for operational limits. Overlay operations.mjs and app/Studio.jsx alongside the original files and apply all numbered migrations in order. The study API uses the same owner gate. Database batches reserve new assignments atomically. The request revision guard prevents duplicate concurrent attempts. Do not delete an assignment in order to reuse its account.
 
 ### Provider controls

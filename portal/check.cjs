@@ -113,6 +113,33 @@ const origin="http://127.0.0.1:8916";
   await see(admin,"87.50");
   await click(admin,"Delete family and panel");
   await see(admin,"Freeze family");
+  for(const suffix of ["A","B"]){
+    await fill(admin,"Study code",study+suffix);
+    await fill(admin,"Screened solver","Fictional comparison "+suffix);
+    await fill(admin,"Reference mechanism","TEST 12");
+    await fill(admin,"Reviewer terms","Synthetic material");
+    await admin.getByRole("checkbox").check();
+    await click(admin,"Freeze family");await see(admin,"Paid runs are off");
+    await click(admin,"New family");await see(admin,"Freeze family");
+  }
+  await click(admin,"Cohorts and comparisons");
+  await admin.getByLabel("Study type").selectOption("practice");
+  await fill(admin,"Cohort code",study);
+  for(const suffix of ["A","B"])await admin.getByLabel(study+suffix).check();
+  await fill(admin,"System labels","Synthetic One\nSynthetic Two");
+  await fill(admin,"Protocol and stopping rule","Two original cases");
+  await admin.getByLabel("These are independent").check();
+  await click(admin,"Freeze comparison");await see(admin,"Paired differences");
+  await see(admin,"Waiting for complete matched scores");
+  const [download]=await Promise.all([admin.waitForEvent("download"),click(admin,"Save summary JSON")]);
+  const report=JSON.parse(await require("node:fs/promises").readFile(await download.path(),"utf8"));
+  assert.equal(report.plan.families.length,2);
+  assert(!JSON.stringify(report).includes("Fictional comparison"));
+  await click(admin,"Continue "+study+"A");
+  await see(admin,"0 of 2 answers collected");
+  await fill(admin,"Original answer","Synthetic answer");
+  await click(admin,"Add response");await see(admin,"1 of 2 answers collected");
+  await click(admin,"Return to "+study);await see(admin,"Paired differences");
   assert.deepEqual(errors,[]);
   console.log("Portal rehearsal passed");
  }finally{await browser.close()}
