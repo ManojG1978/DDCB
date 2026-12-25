@@ -12,7 +12,10 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: '24'
-      - run: node --test portal/access.test.mjs
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: node --test portal/access.test.mjs portal/parity.test.mjs
   browser:
     runs-on: ubuntu-latest
     timeout-minutes: 8

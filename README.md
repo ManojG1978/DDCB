@@ -4,6 +4,8 @@ Can a model find a useful connection that the person who wrote the question miss
 
 ### Invited to the hosted pilot?
 
+Organisers can open **Study workspace** to freeze a family, collect responses, check masking, allocate independent panels and record verification. [Run a study](docs/organiser.md). Paid execution is disabled by default. The hosted table compares answers within a family.
+
 **[Open your private study tasks](https://ddcb-pilot.mg42.chatgpt.site)** · [Participant and organiser guide](docs/hosted.md)
 
 Sign in with your invited ChatGPT account. Contributors and reviewers can save drafts, resume and submit directly. No files or GitHub account are needed. The organiser grants viewer access and assigns one role per person per study. The portal stores entries on the server. Keep sensitive information out.

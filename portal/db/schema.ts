@@ -13,3 +13,9 @@ export const assignments = sqliteTable("assignments", {
   version: integer().notNull(),
   updated: integer().notNull(),
 }, t => [unique().on(t.study,t.participant), unique().on(t.study,t.code)]);
+
+export const rounds = sqliteTable("rounds", {
+  study: text().primaryKey(),
+  revision: integer().notNull(),
+  payload: text().notNull()
+});

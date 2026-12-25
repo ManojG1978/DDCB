@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import Studio from "./Studio";
 
 const labels={review:"Independent review",contribute:"Dot pack"};
 const blank={dots:["","","",""],key:0,domain:"",source_record:"",assistance:"",unpublished:null,
@@ -202,6 +203,7 @@ export default function Desk(){
       {message&&<div className="notice" role="alert">{message}</div>}
       <fieldset disabled={busy} className="desk">
       {!state? <article><h2>{busy?"Opening your study…":"Study unavailable"}</h2>{!busy&&<button onClick={()=>location.reload()}>Try again</button>}</article>:
+       owner&&active==="studio"?<Studio api={api} close={()=>run(async()=>"")}/>:
        active ? active==="new"?<article><button className="plain" onClick={()=>open(null)}>Cancel</button><Assign run={run}/></article>:
         owner?<article><button className="plain" onClick={()=>open(null)}>All assignments</button>
         <div className="eyebrow">{active.study} · {active.code}</div><details><summary>Agreed study terms</summary><pre>{active.terms}</pre></details><Result task={active}/></article>:
@@ -210,7 +212,7 @@ export default function Desk(){
         <div className="bar hero"><div><div className="eyebrow">{owner?"Organiser workspace":"Private workspace"}</div>
         <h1>{owner?"Study assignments":"Your study tasks"}</h1>
         <p>{owner?"Assign contributions and blind reviews. Only submitted answers can be opened here.":"Open your assignment below. Save a draft whenever you need a break."}</p></div>
-        {owner&&<button onClick={()=>{say("");open("new")}}>+ Assign a task</button>}</div>
+        {owner&&<div className="bar"><button onClick={()=>{say("");open("studio")}}>Study workspace</button><button className="outline" onClick={()=>{say("");open("new")}}>+ Assign a task</button></div>}</div>
         {owner&&<div className="metrics">{[["Assigned",tasks.length],["In progress",tasks.filter(t=>t.status==="draft").length],["Submitted",tasks.filter(t=>t.status==="submitted").length]].map(([k,v])=><div key={k}>{k}<strong>{v}</strong></div>)}</div>}
         <article><div className="bar"><h2>{owner?"Participant register":"Assignments"}</h2><button className="plain" onClick={()=>run(async()=>"")}>Refresh</button></div>
         {!tasks.length&&<div className="empty"><h3>{owner?"Start with one private assignment":"No assignments yet"}</h3>
